@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="../css/style.css">
 <!-- /commun:head -->
 <title>Règles MFA en contexte de stage — Portfolio Nathan Rama</title>
-<meta name="description" content="Observation et application des règles d'utilisation de l'authentification multifacteur en entreprise.">
+<meta name="description" content="Mise en place de la double authentification (MFA) sur les comptes Microsoft 365 de clients pendant le stage : licences, stratégies d'accès conditionnel Entra ID, procédure documentée.">
 </head>
 <body>
 <!-- commun:entete -->
@@ -46,23 +46,42 @@
   <header class="fiche-entete">
     <p class="fiche-reperes">
     <span class="etiquette-e4">E4·02</span>
-    <span class="badge-niveau">Observation — participation</span>
+    <span class="badge-niveau">Application encadrée</span>
     </p>
     <h1>Règles MFA en contexte de stage</h1>
-    <p class="fiche-meta">Stage / Sécurité des accès · Stage BTS 2026</p>
+    <p class="fiche-meta">Stage / Sécurité des accès · 15 – 22 juin 2026</p>
   </header>
-<section><h2>Catégorie</h2><p>Stage / sensibilisation / application d'une politique de sécurité</p></section>
-<section><h2>Période</h2><p>Stage BTS 2026 (PC PRO TECH)</p></section>
-<section><h2>Contexte</h2><p><span class="a-completer">Soon...</span></p></section>
-<section><h2>Solution MFA concernée</h2><p><span class="a-completer">Soon...</span></p></section>
-<section><h2>Mon rôle</h2><p><span class="a-completer">Soon...</span></p></section>
-<section><h2>Actions réalisées</h2><p><span class="a-completer">Soon...</span></p></section>
-<section><h2>Compétences mobilisées — Cybersécurité</h2><ul><li>Sécuriser les accès (niveau : application/observation des règles)</li><li>Sensibilisation à la sécurité des identités</li></ul></section>
-<section><h2>Compétences mobilisées — SISR</h2><ul><li><span class="a-completer">Soon...</span></li></ul></section>
-<section><h2>Mesures de sécurité appliquées</h2><p>Principe du moindre privilège, vérification de l'identité avant toute action sur un compte, aucune capture contenant de code à usage unique.</p></section>
-<section><h2>Limites</h2><p>Je n'ai pas déployé de solution MFA en entreprise : j'ai observé, étudié et/ou appliqué les règles d'utilisation, selon ce qui sera confirmé en <span class="a-completer">Soon...</span>.</p></section>
-<section><h2>Confidentialité</h2><p>Aucune information nominative, aucun code de vérification, aucune capture d'écran d'application d'authentification réelle.</p></section>
-<section><h2>Preuves disponibles</h2><p><span class="a-completer">Soon...</span></p></section>
+<section><h2>Catégorie</h2><p>Stage / sécurité des accès / application encadrée d'une procédure</p></section>
+<section><h2>Période</h2><p>15 – 22 juin 2026, pendant le stage chez PC PRO TECH : procédure rédigée le 15 juin, stratégies créées et activées le 22 juin</p></section>
+<section><h2>Contexte</h2><p>PC PRO TECH gère les comptes Microsoft 365 de ses clients. L'entreprise met en place l'authentification multifacteur (MFA) sur ces comptes : chaque connexion demande un second facteur en plus du mot de passe.</p></section>
+<section><h2>Solution MFA concernée</h2><p>Stratégies d'accès conditionnel de Microsoft Entra ID (anciennement Azure AD), avec Microsoft Authenticator comme second facteur. L'accès conditionnel demande une licence Entra ID Premium, incluse dans Microsoft 365 Business Premium. Les clients concernés utilisent Exchange Online ou Microsoft 365 Business Standard.</p></section>
+<section><h2>Mon rôle</h2><p>Stagiaire encadré par le tuteur. J'ai rédigé la procédure interne avec captures d'écran, puis je l'ai appliquée le 22 juin 2026 sur les organisations Microsoft 365 de plusieurs clients, avec le compte d'administration dédié à la MFA.</p></section>
+<section><h2>Actions réalisées</h2><ul>
+<li>Repérer les clients concernés (Exchange Online, Business Standard) pour qu'ils reçoivent bien l'e-mail annonçant la double authentification</li>
+<li>Distinguer, pour chaque client, les utilisateurs standard et les comptes de la direction</li>
+<li>Enregistrer Microsoft Authenticator sur le compte d'administration dédié (capture 01)</li>
+<li>Vérifier la licence de l'organisation dans Entra ID : avec la version gratuite, pas d'accès conditionnel (capture 02)</li>
+<li>Faire attribuer une licence Microsoft 365 Business Premium à un compte de service, après accord du responsable (capture 03)</li>
+<li>Créer la stratégie « MFA for admins » pour les comptes d'administration (capture 04)</li>
+<li>Créer la stratégie « MFA for all Users » : tous les utilisateurs, toutes les ressources, compte d'administration général exclu (capture 05)</li>
+<li>Activer les deux stratégies et contrôler leur état (capture 06)</li>
+</ul></section>
+<section><h2>Compétences mobilisées — Cybersécurité</h2><ul><li>Sécuriser les accès : authentification multifacteur par accès conditionnel (niveau découverte)</li><li>Sensibilisation à la sécurité des identités</li></ul></section>
+<section><h2>Compétences mobilisées — SISR</h2><ul><li>Administrer des identités cloud Microsoft 365 / Entra ID : comptes, licences et stratégies (application encadrée)</li></ul></section>
+<section><h2>Compétences mobilisées — Support et services informatiques</h2><ul><li>Rédiger une procédure technique réutilisable par l'équipe</li></ul></section>
+<section><h2>Mesures de sécurité appliquées</h2><p>Comptes d'administration protégés en premier, compte d'administration général exclu de la stratégie pour garder un accès de secours, aucune stratégie sans la licence requise, escalade au responsable en cas de doute. Aucune capture ne montre de code à usage unique.</p></section>
+<section><h2>Captures</h2><div><div class="captures">
+<figure><a href="../assets/projets/mfa/01-authenticator.webp"><img src="../assets/projets/mfa/01-authenticator.webp" alt="Assistant Microsoft d'enregistrement de la méthode Microsoft Authenticator" width="1280" height="561" loading="lazy" decoding="async"></a><figcaption><span class="meta">01</span>Enregistrement de Microsoft Authenticator sur le compte d'administration dédié</figcaption></figure>
+<figure><a href="../assets/projets/mfa/02-licence-entra.webp"><img src="../assets/projets/mfa/02-licence-entra.webp" alt="Vue d'ensemble Microsoft Entra d'une organisation cliente, licence Microsoft Entra ID gratuit, nom et identifiants floutés" width="1280" height="561" loading="lazy" decoding="async"></a><figcaption><span class="meta">02</span>Vérification de la licence : Entra ID gratuit, sans accès conditionnel</figcaption></figure>
+<figure><a href="../assets/projets/mfa/03-licence-premium.webp"><img src="../assets/projets/mfa/03-licence-premium.webp" alt="Centre d'administration Microsoft 365, licence Microsoft 365 Business Premium cochée sur le compte de service Serveur, liste des utilisateurs floutée" width="1280" height="561" loading="lazy" decoding="async"></a><figcaption><span class="meta">03</span>Licence Business Premium attribuée au compte de service</figcaption></figure>
+<figure><a href="../assets/projets/mfa/04-strategie-admins.webp"><img src="../assets/projets/mfa/04-strategie-admins.webp" alt="Stratégie d'accès conditionnel MFA for admins, utilisateurs spécifiques inclus, toutes les ressources, état activé" width="1280" height="561" loading="lazy" decoding="async"></a><figcaption><span class="meta">04</span>Stratégie « MFA for admins » sur les comptes d'administration</figcaption></figure>
+<figure><a href="../assets/projets/mfa/05-strategie-tous.webp"><img src="../assets/projets/mfa/05-strategie-tous.webp" alt="Stratégie d'accès conditionnel MFA for all Users, toutes les ressources, un utilisateur exclu, état activé" width="1280" height="598" loading="lazy" decoding="async"></a><figcaption><span class="meta">05</span>Stratégie « MFA for all Users » avec le compte d'administration général exclu</figcaption></figure>
+<figure><a href="../assets/projets/mfa/06-strategies-actives.webp"><img src="../assets/projets/mfa/06-strategies-actives.webp" alt="Liste des stratégies d'accès conditionnel : MFA for Admins et MFA for all Users, toutes deux activées le 22/06/2026" width="1280" height="561" loading="lazy" decoding="async"></a><figcaption><span class="meta">06</span>Les deux stratégies activées le 22/06/2026</figcaption></figure>
+</div><p class="captures-note">Captures du 22/06/2026, recadrées. Noms d'organisations, comptes, identifiants de tenant, domaines et utilisateurs floutés. Cliquer pour agrandir.</p></div></section>
+<section><h2>Productions associées</h2><p>Procédure « Règle MFA » (15/06/2026) avec captures du centre d'administration, document interne non publié. Deux stratégies d'accès conditionnel actives par organisation traitée.</p></section>
+<section><h2>Limites</h2><p>Je n'ai pas conçu la politique MFA de l'entreprise : j'ai appliqué et documenté sa procédure, sous l'encadrement du tuteur. Niveau découverte de l'accès conditionnel.</p></section>
+<section><h2>Confidentialité</h2><p>Aucun nom de client, d'utilisateur ou de collègue, aucun identifiant, aucun code de vérification. Les détails internes (accès administrateur, appareils d'authentification) ne sont pas publiés.</p></section>
+<section><h2>Preuves disponibles</h2><p>Les six captures anonymisées ci-dessus. La procédure complète est présentable au jury avec l'accord du tuteur.</p></section>
   <p class="fiche-retour"><a href="index.html">← Tous les projets</a></p>
 </article>
 </main>

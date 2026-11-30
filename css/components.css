@@ -643,6 +643,60 @@ p {
   color: var(--text);
 }
 
+/* Captures d'écran (preuves anonymisées) */
+.captures {
+  display: grid;
+  gap: var(--s-24) var(--s-16);
+  margin-top: var(--s-4);
+}
+
+@media (min-width: 1024px) {
+  .captures {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.captures figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+}
+
+.captures a {
+  display: block;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctrl);
+  overflow: hidden;
+  background-color: var(--surface);
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.captures a:hover {
+  border-color: var(--text-3);
+}
+
+.captures img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.captures figcaption {
+  font-size: var(--fs-13);
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.captures figcaption .meta {
+  margin-right: var(--s-4);
+}
+
+.fiche section .captures-note {
+  font-size: var(--fs-13);
+  color: var(--text-3);
+  margin-top: var(--s-12);
+}
+
 /* Champ pas encore rempli */
 .a-completer {
   font-family: var(--font-mono);

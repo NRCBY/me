@@ -66,6 +66,7 @@ Test du gabarit : si on remplace « Nathan Rama » par un autre nom et que la pa
 | `.alerte`, `.note` | Encadré d'avertissement, note discrète |
 | `.competences-liste` | Puces de compétences du CV |
 | `.table-responsive` | Conteneur défilant pour les tableaux |
+| `.captures`, `.captures-note` | Galerie de captures anonymisées dans une fiche (cliquer pour agrandir) |
 
 Rayons : 4 px (étiquettes), 6 px (puces), 8 px (boutons), 14 px (cartes), 16 px (console, tableaux). Pas de forme en pilule.
 

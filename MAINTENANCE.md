@@ -16,7 +16,9 @@ modeles/              fiche-projet.html, modèle d'une nouvelle fiche
 css/                  tokens.css (valeurs) · layout.css (structure) · components.css (composants)
 js/main.js            menu mobile + année du pied de page, rien d'autre
 fonts/                Geist et Geist Mono (licence OFL)
+assets/projets/       captures anonymisées, un dossier par fiche (assets/brut/ = originaux, ignoré par git)
 scripts/site.mjs      outil de maintenance : synchro, verifier, nouvelle-fiche
+scripts/anonymiser.py floute et recadre une capture avant publication
 DESIGN.md             charte graphique et rédactionnelle
 CHECKLIST-PUBLICATION.md   à cocher avant chaque mise en ligne
 ```
@@ -78,9 +80,17 @@ Remplacer `<span class="a-completer">Soon...</span>` par le texte réel, puis me
 ### Modifier une couleur, une taille, un espacement
 Modifier uniquement `css/tokens.css`. Si une nouvelle valeur est nécessaire, la déclarer d'abord comme variable dans `tokens.css`, puis l'utiliser.
 
-### Ajouter une capture d'écran
-1. Anonymiser l'image (noms, IP, barres de titre), puis purger ses métadonnées : `exiftool -all= image.png`.
-2. La placer dans `assets/` et l'insérer avec `<img src="../assets/…" alt="Description factuelle" width="…" height="…">`.
+### Ajouter une capture d'écran (preuve)
+1. Mettre l'original dans `assets/brut/` (ignoré par git, jamais publié).
+2. Repérer ce qu'il faut masquer : noms de clients, d'utilisateurs ou de postes, adresses e-mail, identifiants de tenant, domaines, IP, onglets et favoris du navigateur, barre des tâches.
+3. Recadrer et flouter, ce qui retire aussi toutes les métadonnées :
+   ```bash
+   python3 scripts/anonymiser.py assets/brut/capture.png assets/projets/<fiche>/04-titre.webp \
+       --recadrer 0,120,1365,718 --flouter 1100,122,1365,162
+   ```
+4. Ouvrir le résultat et vérifier à l'œil qu'aucune donnée sensible ne reste lisible.
+5. Dans la fiche, section « Captures », copier un `<figure>` existant : `src`, `href`, `alt` (description factuelle), `width` et `height` (affichés par le script), et une légende numérotée.
+6. Faire valider les captures de stage par le tuteur avant de publier.
 
 ---
 
