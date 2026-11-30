@@ -20,7 +20,7 @@ import argparse
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageStat
 
-FILIGRANE = ('Nathan Rama · Portfolio BTS SIO', 'nrcby.github.io/me')
+FILIGRANE = ('NRCBY', 'github.com/NRCBY')
 POLICE = Path(__file__).resolve().parent.parent / 'fonts' / 'Geist-Variable.woff2'
 
 
@@ -40,8 +40,8 @@ def filigrane(image):
     """Filigrane centré, adouci et semi-transparent : visible sans gêner la lecture.
     Blanc sur fond sombre, noir sur fond clair, pour rester propre sur les deux."""
     largeur, hauteur = image.size
-    t1 = max(13, round(min(largeur * 0.045, hauteur * 0.2)))
-    t2 = max(10, round(t1 * 0.62))
+    t1 = max(16, round(min(largeur * 0.07, hauteur * 0.25)))
+    t2 = max(10, round(t1 * 0.42))
     f1, f2 = police(t1), police(t2)
     calque = Image.new('RGBA', image.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(calque)
@@ -89,7 +89,7 @@ def main():
                         help='zone à cacher entièrement par un aplat sombre, pour un arrière-plan sans rapport (répétable)')
     parser.add_argument('--largeur', type=int, default=1280)
     parser.add_argument('--filigrane', action='store_true',
-                        help='ajoute un filigrane centré « Nathan Rama · Portfolio BTS SIO », adouci et semi-transparent')
+                        help='ajoute un filigrane centré « NRCBY / github.com/NRCBY », adouci et semi-transparent')
     parser.add_argument('--voile', type=float, default=None,
                         help="flou léger sur toute l'image (rayon en px). Par défaut 1.0 si l'image fait 1000 px de large ou plus, 1.3 sinon ; 0 pour le désactiver")
     args = parser.parse_args()

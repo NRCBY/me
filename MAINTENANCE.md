@@ -89,7 +89,7 @@ Modifier uniquement `css/tokens.css`. Si une nouvelle valeur est nécessaire, la
        --recadrer 0,120,1365,718 --flouter 1100,122,1365,162 --masquer 0,600,400,720
    ```
    Le script ajoute toujours un voile léger sur toute l'image (presque lisible), pour qu'on ne puisse pas reprendre la capture telle quelle ; garder les originaux nets pour le jury.
-   `--filigrane` ajoute au centre un filigrane discret « Nathan Rama · Portfolio BTS SIO », à réserver aux captures les plus faciles à réutiliser (utilisé pour l'analyse .NET).
+   `--filigrane` ajoute au centre un filigrane discret « NRCBY / github.com/NRCBY », à réserver aux captures les plus faciles à réutiliser (utilisé pour l'analyse .NET).
    `--flouter` rend un texte illisible ; `--masquer` cache entièrement une zone (messagerie, explorateur ou autre fenêtre personnelle à l'arrière-plan).
 4. Ouvrir le résultat et vérifier à l'œil qu'aucune donnée sensible ne reste lisible.
 5. Dans la fiche, section « Captures », copier un `<figure>` existant : `src`, `href`, `alt` (description factuelle), `width` et `height` (affichés par le script), et une légende numérotée.
