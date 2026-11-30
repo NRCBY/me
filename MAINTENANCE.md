@@ -64,10 +64,10 @@ Une GitHub Action (`.github/workflows/verifier.yml`) relance `verifier` à chaqu
 Remplacer `<span class="a-completer">Soon...</span>` par le texte réel, puis mettre à jour la même information dans `tableau-e4.html` si elle y figure.
 
 ### Ajouter une réalisation
-1. `node scripts/site.mjs nouvelle-fiche supervision-zabbix "Supervision avec Zabbix" 9`
+1. `node scripts/site.mjs nouvelle-fiche supervision-zabbix "Supervision avec Zabbix" 10`
 2. Remplir `projets/supervision-zabbix.html` et supprimer les sections sans objet.
-3. Dans `projets/index.html`, copier un `<li>` du sommaire et mettre l'étiquette `E4·09`.
-4. Dans `tableau-e4.html`, ajouter la ligne `09` avec le lien `E4·09`.
+3. Dans `projets/index.html`, copier un `<li>` dans le bon groupe (formation, stage de 1re année, stage de 2e année) et mettre l'étiquette `E4·NN`.
+4. Dans `tableau-e4.html`, ajouter la ligne dans le même groupe : numéro, titre lié à la fiche, période (JJ/MM/AA au JJ/MM/AA), puis le numéro des compétences dans chacune des six colonnes (la liste numérotée est sous le tableau). Recopier les mêmes compétences dans la section « Compétences du tableau E4 » de la fiche.
 5. Si la réalisation est importante, l'ajouter en carte sur l'accueil (copier une `.carte.carte-lien` existante).
 6. `node scripts/site.mjs verifier`
 

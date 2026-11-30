@@ -69,9 +69,9 @@
       <dl class="console-sortie">
         <dt>formation</dt><dd>BTS SIO option SISR, ESUPEC Cholet</dd>
         <dt>stage</dt><dd>PC PRO TECH · 11/06 → 24/07/2026</dd>
-        <dt>labos</dt><dd>Cisco Packet Tracer · Windows · Linux</dd>
+        <dt>labos</dt><dd>Cisco · Debian · AD DS · RAID 5</dd>
         <dt>veille</dt><dd>OWASP Top 10 · CERT-FR · OSINT · OPSEC</dd>
-        <dt>dossier E4</dt><dd><a href="tableau-e4.html">8 réalisations</a></dd>
+        <dt>dossier E4</dt><dd><a href="tableau-e4.html">9 réalisations</a></dd>
       </dl>
       <p class="console-ligne"><span class="console-invite">nathan-rama#</span><span class="console-curseur" aria-hidden="true"></span></p>
     </div>
@@ -84,18 +84,18 @@
       <p class="surtitre">Réalisations</p>
       <h2 class="section-titre" id="titre-realisations">Le stage et les labos</h2>
     </div>
-    <a class="lien-fleche" href="projets/index.html">Les 8 fiches →</a>
+    <a class="lien-fleche" href="projets/index.html">Toutes les fiches →</a>
   </div>
 
   <article class="carte carte-lien carte-vedette">
     <div class="carte-haut">
-      <span class="etiquette-e4">E4·01</span>
-      <span class="meta">Stage · 11 juin – 24 juillet 2026</span>
+      <span class="etiquette">Stage</span>
+      <span class="meta">Stage 1re année · 11 juin – 24 juillet 2026</span>
     </div>
     <h3><a href="projets/stage-pcprotech.html">Stage systèmes et réseaux chez PC PRO TECH</a></h3>
-    <p>Six semaines de stage de 1re année dans une entreprise de services informatiques des Herbiers, encadré par le tuteur d'entreprise. Les règles d'authentification multifacteur observées pendant le stage ont leur propre fiche. Le détail des missions sera publié après validation du tuteur.</p>
+    <p>Stage de 1re année dans une entreprise de services informatiques des Herbiers, encadré par le tuteur. Six réalisations au dossier E4 : double authentification sur les comptes Microsoft 365 des clients, migration d'ESET vers SentinelOne, diagnostic, clonage et remise en service de postes en atelier.</p>
     <div class="carte-pied">
-      <span class="meta">Systèmes et réseaux · MFA · 6 semaines</span>
+      <span class="meta">E4·04 à E4·09 · MFA · SentinelOne · atelier</span>
       <span class="lien-fleche" aria-hidden="true">Lire la fiche →</span>
     </div>
   </article>
@@ -103,25 +103,25 @@
   <div class="grille-duo">
     <article class="carte carte-lien">
       <div class="carte-haut">
-        <span class="etiquette-e4">E4·03</span>
-        <span class="meta">Formation · environnement simulé</span>
+        <span class="etiquette-e4">E4·02</span>
+        <span class="meta">Formation · AP1 · projet de groupe</span>
       </div>
-      <h3><a href="projets/maquette-packet-tracer.html">Maquette réseau Cisco Packet Tracer</a></h3>
-      <p>Concevoir, configurer et tester une petite infrastructure : adressage, segmentation, services et connectivité, avec un plan d'adressage fictif.</p>
+      <h3><a href="projets/maquette-packet-tracer.html">Infrastructure réseau routée avec DHCP et AD DS</a></h3>
+      <p>Trois réseaux reliés par deux routeurs Cisco, un serveur DHCP unique grâce à ip helper-address et un annuaire Active Directory, en simulation puis sur matériel réel.</p>
       <div class="carte-pied">
-        <span class="meta">Packet Tracer · Adressage · Segmentation</span>
+        <span class="meta">Packet Tracer · Cisco 2911 · DHCP · AD DS</span>
       </div>
     </article>
 
     <article class="carte carte-lien">
       <div class="carte-haut">
-        <span class="etiquette-e4">E4·04</span>
-        <span class="meta">Formation · laboratoire de TP</span>
+        <span class="etiquette-e4">E4·03</span>
+        <span class="meta">Formation · AP2 · laboratoire</span>
       </div>
-      <h3><a href="projets/administration-windows-linux.html">Administration Windows et Linux en labo</a></h3>
-      <p>Administrer un poste et un serveur : comptes, permissions, mises à jour, services, journaux, réseau et pare-feu local.</p>
+      <h3><a href="projets/serveur-dhcp-raid5-ssh.html">Serveur DHCP, RAID 5 et sauvegarde par SSH</a></h3>
+      <p>Sous Debian 12 : service DHCP avec isc-dhcp-server puis Kea, volume RAID 5 logiciel avec mdadm et copie d'un site web distant par scp.</p>
       <div class="carte-pied">
-        <span class="meta">Windows · Debian / Ubuntu</span>
+        <span class="meta">Debian · Kea · mdadm · SSH</span>
       </div>
     </article>
   </div>
@@ -138,20 +138,20 @@
   <ul class="liste-reglee">
     <li>
       <h3>Systèmes</h3>
-      <div><p>Administration de postes et de serveurs Windows et Linux en laboratoire : comptes, permissions, services, journaux et pare-feu local.</p></div>
+      <div><p>Serveurs Debian (DHCP, RAID 5, SSH), annuaire Active Directory, et en stage : diagnostic, clonage et remise en service de postes en atelier.</p></div>
     </li>
     <li>
       <h3>Réseaux</h3>
-      <div><p>Maquettes Cisco Packet Tracer : plan d'adressage, segmentation, services réseau et tests de connectivité, en environnement simulé.</p></div>
+      <div><p>Plan d'adressage, routage statique entre routeurs Cisco, relais DHCP, en simulation Packet Tracer puis sur matériel réel.</p></div>
     </li>
     <li>
       <h3>Cybersécurité, en apprentissage</h3>
-      <div><p>Veille OWASP Top 10, cycle du renseignement appliqué à l'OSINT, OPSEC appliquée à ce site et première analyse statique d'un exécutable .NET en laboratoire autorisé.</p></div>
+      <div><p>En stage : double authentification Microsoft 365 / Entra ID et migration vers l'EDR SentinelOne. En veille : OWASP Top 10, OSINT, OPSEC appliquée à ce site et première analyse statique d'un exécutable .NET.</p></div>
     </li>
     <li>
       <h3>Épreuve E4</h3>
       <div>
-        <p>Les 8 réalisations, les compétences mobilisées et les preuves disponibles, réunies dans un seul tableau.</p>
+        <p>Les 9 réalisations, les compétences mises en œuvre et les preuves, au format de l'annexe 6-1.</p>
         <p><a class="lien-fleche" href="tableau-e4.html">Ouvrir le tableau E4 →</a></p>
       </div>
     </li>

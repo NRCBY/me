@@ -14,7 +14,7 @@ Méthode appliquée en novembre 2026 : [unslop](https://github.com/heydamir/unsl
 | **Caractère** | Méthodique, honnête, concret. |
 | **Univers** | La baie de brassage et la console série : étiquettes de ports, LED d'activité, texte monospace sur fond sombre. |
 | **Moments** | 1) La console de la page d'accueil (`show profil`), seul endroit où l'accent ambre est vraiment visible. 2) Les fiches projet, lues comme une fiche technique en deux colonnes. |
-| **Signature** | L'étiquette `E4·01` à `E4·08`, comme un repère collé sur un port. Elle relie chaque projet à sa ligne du tableau E4. Elle n'apparaît **que** sur les projets. |
+| **Signature** | L'étiquette `E4·01` à `E4·09`, comme un repère collé sur un port. Elle suit l'ordre du tableau de synthèse officiel (annexe 6-1) et relie chaque réalisation à sa ligne. Elle n'apparaît **que** sur les réalisations du tableau E4 ; les autres projets portent une étiquette en pointillés (`.etiquette` : Stage, Veille, Projet perso). |
 
 Test du gabarit : si on remplace « Nathan Rama » par un autre nom et que la page fonctionne toujours telle quelle, c'est qu'elle est devenue un modèle générique. Il faut alors revenir aux faits concrets du parcours.
 
@@ -56,7 +56,10 @@ Test du gabarit : si on remplace « Nathan Rama » par un autre nom et que la pa
 | `.btn`, `.btn-secondaire` | Une action principale et au plus une secondaire par zone |
 | `.lien-fleche` | Lien texte suivi de « → » |
 | `.carte`, `.carte-lien`, `.carte-vedette` | Carte, carte entièrement cliquable, carte mise en avant |
-| `.etiquette-e4` | Signature : `E4·NN` |
+| `.etiquette-e4` | Signature : `E4·NN`, réalisations du tableau E4 uniquement |
+| `.etiquette` | Étiquette en pointillés pour ce qui n'est pas au tableau E4 (Stage, Veille, Projet perso) |
+| `.groupe-projets`, `.groupe-titre` | Groupes du sommaire, dans l'ordre de l'annexe 6-1 |
+| `.tableau-e4`, `.ligne-groupe`, `.referentiel`, `.identite-e4` | Tableau de synthèse au format de l'annexe 6-1 et liste numérotée des compétences |
 | `.badge-niveau` | Niveau de la réalisation (découverte, apprentissage…) |
 | `.meta` | Méta-information monospace discrète |
 | `.liste-reglee` | Liste à règles en deux colonnes (domaines) |

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- commun:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141415">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<!-- /commun:head -->
+<title>Site web statique d'une association — Portfolio Nathan Rama</title>
+<meta name="description" content="AP0 du BTS SIO : site statique de cinq pages pour une association fictive, responsive, avec menu fixe, barre de progression et compteur de visites en JavaScript natif.">
+</head>
+<body>
+<!-- commun:entete -->
+<a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+<header class="site">
+  <div class="bandeau">
+    <a href="../index.html" class="marque" aria-label="Nathan Rama, accueil">
+      <span class="marque-monogramme" aria-hidden="true">N</span>
+      <span class="marque-texte">
+        <span class="marque-nom">Nathan Rama</span>
+        <span class="marque-role">BTS SIO SISR · 2ème année</span>
+      </span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <button id="burger" class="btn-burger" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <ul id="menu-principal">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../projets/index.html" aria-current="true">Projets</a></li>
+        <li><a href="../tableau-e4.html">Tableau E4</a></li>
+        <li><a href="../veille.html">Veille</a></li>
+        <li><a href="../cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /commun:entete -->
+<main id="contenu">
+<article class="fiche">
+  <header class="fiche-entete">
+    <p class="fiche-reperes">
+    <span class="etiquette-e4">E4·01</span>
+    <span class="badge-niveau">Projet de groupe</span>
+    </p>
+    <h1>Site web statique d'une association</h1>
+    <p class="fiche-meta">Formation · AP0 · HTML, CSS, JavaScript</p>
+  </header>
+<section><h2>Catégorie</h2><p>Formation / atelier professionnel AP0</p></section>
+<section><h2>Période</h2><p><span class="a-completer">Soon...</span></p></section>
+<section><h2>Contexte</h2><p>Atelier professionnel AP0 : créer, à partir d'un cahier des charges, le site vitrine d'une association fictive de protection animale, « Les Animaux Perdus ».</p></section>
+<section><h2>Objectifs</h2><p>Réaliser un site de plusieurs pages lisible sur mobile, avec trois fonctionnalités demandées : un effet de parallaxe, une barre de menu fixe et une barre de progression de lecture.</p></section>
+<section><h2>Environnement technique</h2><p>HTML5, CSS3 (Flexbox, media queries), JavaScript natif, sans serveur ni base de données. Planification avec GanttProject.</p></section>
+<section><h2>Mon rôle</h2><p>Projet réalisé en groupe, avec une répartition des tâches entre les étudiants. Ma part précise : <span class="a-completer">Soon...</span></p></section>
+<section><h2>Actions réalisées</h2><ul><li>Maquetter les pages et dessiner le schéma de navigation entre l'accueil, la présentation de l'association, les animaux à adopter, les réseaux sociaux et les mentions légales (captures 01 et 02)</li><li>Partager l'en-tête entre toutes les pages avec une feuille de style commune, en position fixe</li><li>Adapter la mise en page sous 768 px : la navigation se replie derrière un bouton de menu géré en JavaScript</li><li>Calculer la progression de lecture à partir du défilement et l'afficher dans une barre</li><li>Compter les visites avec le stockage local du navigateur (localStorage)</li><li>Rédiger la page de mentions légales</li></ul></section>
+<section><h2>Résultat</h2><p>Un site de cinq pages, consultable sur ordinateur et sur mobile, sans aucune dépendance externe.</p></section>
+<section><h2>Compétences du tableau E4</h2><ul><li>Gérer le patrimoine informatique — Exploiter des référentiels, normes et standards adoptés par le prestataire informatique</li><li>Développer la présence en ligne de l'organisation — Participer à la valorisation de l'image de l'organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques</li><li>Mettre à disposition des utilisateurs un service informatique — Déployer un service</li><li>Mettre à disposition des utilisateurs un service informatique — Accompagner les utilisateurs dans la mise en place d'un service</li></ul></section>
+<section><h2>Captures</h2><div><div class="captures">
+<figure><a href="../assets/projets/site-web-statique/01-navigation.webp"><img src="../assets/projets/site-web-statique/01-navigation.webp" alt="Schéma de navigation reliant les pages Accueil, Mention légale, Notre association, Nos réseaux et Animaux adopter" width="1114" height="494" loading="lazy" decoding="async"></a><figcaption><span class="meta">01</span>Schéma de navigation entre les pages</figcaption></figure>
+<figure><a href="../assets/projets/site-web-statique/02-maquette.webp"><img src="../assets/projets/site-web-statique/02-maquette.webp" alt="Maquette fil de fer des pages du site" width="540" height="1080" loading="lazy" decoding="async"></a><figcaption><span class="meta">02</span>Maquette des pages</figcaption></figure>
+</div><p class="captures-note">Documents de conception du projet. Cliquer pour agrandir.</p></div></section>
+<section><h2>Limites</h2><p>Site d'exercice pour une association fictive, non mis en ligne. Les formulaires de contact et de don n'ont pas de traitement côté serveur.</p></section>
+<section><h2>Confidentialité</h2><p>Association et contenus fictifs. Les noms des autres membres du groupe ne sont pas publiés.</p></section>
+<section><h2>Preuves disponibles</h2><p>Dossier du projet (code source, maquette, planning, dossier de présentation), présentable au jury.</p></section>
+  <p class="fiche-retour"><a href="index.html">← Tous les projets</a></p>
+</article>
+</main>
+<!-- commun:pied -->
+<footer class="site">
+  <div class="pied">
+    <p>Nathan Rama · BTS SIO option SISR · ESUPEC / Lycée Sainte-Marie, Cholet</p>
+    <p class="pied-liens">
+      <a href="mailto:nathan.rama001@gmail.com">nathan.rama001@gmail.com</a>
+      <a href="../security.html">Sécurité du site</a>
+    </p>
+    <p class="pied-copyright">© <span id="annee-courante">2026</span> Nathan Rama</p>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+<!-- /commun:pied -->
+</body>
+</html>

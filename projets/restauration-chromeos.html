@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- commun:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141415">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<!-- /commun:head -->
+<title>Remise en service d'un Chromebook bloqué — Portfolio Nathan Rama</title>
+<meta name="description" content="Stage BTS SIO : levée du verrouillage du firmware d&#x27;un Chromebook (protection en écriture, puce du firmware) pour réinstaller un système propre, avec l&#x27;accord du client.">
+</head>
+<body>
+<!-- commun:entete -->
+<a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+<header class="site">
+  <div class="bandeau">
+    <a href="../index.html" class="marque" aria-label="Nathan Rama, accueil">
+      <span class="marque-monogramme" aria-hidden="true">N</span>
+      <span class="marque-texte">
+        <span class="marque-nom">Nathan Rama</span>
+        <span class="marque-role">BTS SIO SISR · 2ème année</span>
+      </span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <button id="burger" class="btn-burger" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <ul id="menu-principal">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../projets/index.html" aria-current="true">Projets</a></li>
+        <li><a href="../tableau-e4.html">Tableau E4</a></li>
+        <li><a href="../veille.html">Veille</a></li>
+        <li><a href="../cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /commun:entete -->
+<main id="contenu">
+<article class="fiche">
+  <header class="fiche-entete">
+    <p class="fiche-reperes">
+    <span class="etiquette-e4">E4·07</span>
+    <span class="badge-niveau">Intervention en atelier</span>
+    </p>
+    <h1>Remise en service d'un Chromebook bloqué</h1>
+    <p class="fiche-meta">Stage 1re année · PC PRO TECH · firmware</p>
+  </header>
+<section><h2>Catégorie</h2><p>Stage / support et maintenance</p></section>
+<section><h2>Période</h2><p>Pendant le stage de 1re année chez PC PRO TECH</p></section>
+<section><h2>Contexte</h2><p>Un ordinateur Acer sous ChromeOS est bloqué et ne permet pas de démarrer sur un autre système. Avec l'accord du client, l'objectif est de remplacer le système défectueux par un système propre.</p></section>
+<section><h2>Objectifs</h2><p>Lever le verrouillage du firmware pour pouvoir démarrer sur une clé USB et réinstaller un système.</p></section>
+<section><h2>Environnement technique</h2><p>Chromebook Acer, firmware Coreboot, documentation MrChromebox, utilitaire de récupération Chromebook, ChromeOS Flex.</p></section>
+<section><h2>Mon rôle</h2><p>J'ai mené l'intervention en atelier.</p></section>
+<section><h2>Actions réalisées</h2><ul><li>Tenter le mode développeur pour démarrer sur un support externe : bloqué par le système d'origine (capture 01)</li><li>Me documenter sur la protection en écriture du firmware des appareils ChromeOS (capture 02)</li><li>Retirer la protection en écriture matérielle sur la carte mère</li><li>Localiser la puce du firmware sur la carte mère et la réinitialiser</li><li>Préparer une clé de restauration avec l'utilitaire de récupération Chromebook, en choisissant le système adapté au modèle (capture 03)</li></ul></section>
+<section><h2>Résultat</h2><p>Restrictions de ChromeOS levées, options de démarrage de nouveau accessibles : l'ordinateur est prêt pour la réinstallation du système.</p></section>
+<section><h2>Compétences du tableau E4</h2><ul><li>Gérer le patrimoine informatique — Vérifier les conditions de la continuité d'un service informatique</li><li>Répondre aux incidents et aux demandes d'assistance et d'évolution — Traiter des demandes concernant les services réseau et système, applicatifs</li></ul></section>
+<section><h2>Captures</h2><div><div class="captures">
+<figure><a href="../assets/projets/restauration-chromeos/01-chromebook.webp"><img src="../assets/projets/restauration-chromeos/01-chromebook.webp" alt="Chromebook Acer affichant l&#x27;écran de désactivation de la validation du système d&#x27;exploitation, identifiant matériel flouté" width="900" height="1200" loading="lazy" decoding="async"></a><figcaption><span class="meta">01</span>Le Chromebook à l'écran de validation du système</figcaption></figure>
+<figure><a href="../assets/projets/restauration-chromeos/02-protection-ecriture.webp"><img src="../assets/projets/restauration-chromeos/02-protection-ecriture.webp" alt="Documentation MrChromebox sur la désactivation de la protection en écriture du firmware" width="1200" height="900" loading="lazy" decoding="async"></a><figcaption><span class="meta">02</span>Documentation sur la protection en écriture</figcaption></figure>
+<figure><a href="../assets/projets/restauration-chromeos/03-utilitaire-recuperation.webp"><img src="../assets/projets/restauration-chromeos/03-utilitaire-recuperation.webp" alt="Utilitaire de récupération Chromebook, étape d&#x27;identification du modèle avec ChromeOS Flex" width="784" height="536" loading="lazy" decoding="async"></a><figcaption><span class="meta">03</span>Création de la clé de restauration</figcaption></figure>
+</div><p class="captures-note">Photos prises en atelier. Identifiant de l'appareil, onglets du navigateur et date floutés. Cliquer pour agrandir.</p></div></section>
+<section><h2>Limites</h2><p>La méthode dépend du modèle : chaque appareil ChromeOS a sa propre procédure.</p></section>
+<section><h2>Confidentialité</h2><p>Identifiant matériel de l'appareil, onglets du navigateur et date floutés. Aucune donnée du client.</p></section>
+<section><h2>Preuves disponibles</h2><p>Compte-rendu d'intervention et photos, présentables au jury.</p></section>
+  <p class="fiche-retour"><a href="index.html">← Tous les projets</a></p>
+</article>
+</main>
+<!-- commun:pied -->
+<footer class="site">
+  <div class="pied">
+    <p>Nathan Rama · BTS SIO option SISR · ESUPEC / Lycée Sainte-Marie, Cholet</p>
+    <p class="pied-liens">
+      <a href="mailto:nathan.rama001@gmail.com">nathan.rama001@gmail.com</a>
+      <a href="../security.html">Sécurité du site</a>
+    </p>
+    <p class="pied-copyright">© <span id="annee-courante">2026</span> Nathan Rama</p>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+<!-- /commun:pied -->
+</body>
+</html>

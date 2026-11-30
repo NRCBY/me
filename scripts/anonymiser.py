@@ -12,7 +12,7 @@ Les originaux restent dans assets/brut/ (ignoré par git, jamais publié).
 Prérequis : pip install pillow
 """
 import argparse
-from PIL import Image, ImageFilter
+from PIL import Image, ImageFilter, ImageOps
 
 
 def boite(texte):
@@ -40,7 +40,8 @@ def main():
     parser.add_argument('--largeur', type=int, default=1280)
     args = parser.parse_args()
 
-    image = Image.open(args.source).convert('RGB')
+    # exif_transpose : les photos de téléphone gardent le bon sens une fois les métadonnées retirées
+    image = ImageOps.exif_transpose(Image.open(args.source)).convert('RGB')
     for zone in args.flouter:
         flouter(image, zone)
     if args.recadrer:

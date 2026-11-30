@@ -27,6 +27,7 @@ node scripts/site.mjs nouvelle-fiche <slug> "<Titre>" <n°E4>
 ```
 
 ## Historique
+- **Novembre 2026 (suite)** : tableau E4 refait au format de l'annexe 6-1 (9 réalisations, AP0 à AP2 et stage de 1re année), une fiche par réalisation avec des captures anonymisées.
 - **Novembre 2026** : refonte du design avec la méthode [unslop](https://github.com/heydamir/unslop) de Damir Sokolovsky (CC BY 4.0). Rampe graphite, accent ambre, Geist, contenus réalignés sur les fiches, blocs communs centralisés et vérification automatique. L'ancienne version est conservée dans la branche `backup-avant-unslop`.
 - **Octobre 2026** : refonte de la structure (voir [REFACTOR.md](REFACTOR.md)).
 

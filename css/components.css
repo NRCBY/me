@@ -64,6 +64,21 @@ p {
   white-space: nowrap;
 }
 
+.etiquette {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding-inline: var(--s-8);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-tag);
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  line-height: 1;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
 /* ---------- Boutons ---------- */
 .btn {
   display: inline-flex;
@@ -474,6 +489,22 @@ p {
   margin-top: var(--s-8);
 }
 
+/* Sommaire des projets, regroupé comme l'annexe 6-1 */
+.groupe-projets + .groupe-projets {
+  margin-top: var(--s-48);
+}
+
+.groupe-titre {
+  font-size: var(--fs-14);
+  font-weight: 500;
+  color: var(--text-2);
+  margin-bottom: var(--s-12);
+}
+
+.groupe-titre .meta {
+  margin-left: var(--s-8);
+}
+
 /* Sommaire des projets */
 .sommaire {
   list-style: none;
@@ -494,26 +525,29 @@ p {
   background-color: var(--surface);
 }
 
-.sommaire .etiquette-e4 {
+.sommaire .etiquette-e4,
+.sommaire .etiquette {
   grid-row: span 2;
   margin-top: 2px;
+  min-width: 56px;
+  justify-content: center;
 }
 
-.sommaire h2,
+.sommaire h3,
 .sommaire p {
   grid-column: 2;
 }
 
-.sommaire h2 {
+.sommaire h3 {
   font-size: var(--fs-16);
   line-height: 1.5;
 }
 
-.sommaire h2 a {
+.sommaire h3 a {
   text-decoration: none;
 }
 
-.sommaire h2 a::after {
+.sommaire h3 a::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -536,7 +570,8 @@ p {
     grid-template-columns: auto minmax(0, 1fr) 260px;
     align-items: start;
   }
-  .sommaire .etiquette-e4 {
+  .sommaire .etiquette-e4,
+  .sommaire .etiquette {
     grid-row: span 2;
   }
   .sommaire p.meta {
@@ -677,8 +712,10 @@ p {
 
 .captures img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
+  margin-inline: auto;
 }
 
 .captures figcaption {
@@ -766,7 +803,7 @@ p {
 
 table {
   width: 100%;
-  min-width: 1280px;
+  min-width: 1000px;
   border-collapse: collapse;
   font-size: var(--fs-14);
   line-height: 1.5;
@@ -818,6 +855,74 @@ tbody tr {
 
 tbody tr:hover {
   background-color: rgba(237, 237, 237, 0.02);
+}
+
+.tableau-e4 .ligne-groupe td {
+  font-family: var(--font-sans);
+  text-align: left;
+  font-size: var(--fs-13);
+  font-weight: 500;
+  color: var(--text);
+  background-color: var(--raised);
+}
+
+.tableau-e4 td:nth-child(n+4) {
+  font-family: var(--font-mono);
+  color: var(--text);
+  text-align: center;
+}
+
+.tableau-e4 th:nth-child(n+4) {
+  white-space: normal;
+  min-width: 96px;
+  font-size: var(--fs-12);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.tableau-e4 td:nth-child(2) a {
+  white-space: normal;
+}
+
+.referentiel {
+  display: grid;
+  gap: var(--s-24) var(--s-32);
+  margin-top: var(--s-48);
+}
+
+@media (min-width: 768px) {
+  .referentiel {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.referentiel h3 {
+  font-size: var(--fs-15);
+  margin-bottom: var(--s-8);
+}
+
+.referentiel ol {
+  padding-left: var(--s-24);
+  display: grid;
+  gap: var(--s-4);
+  font-size: var(--fs-14);
+  color: var(--text-2);
+}
+
+.identite-e4 {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-4) var(--s-24);
+  font-size: var(--fs-14);
+  margin-top: var(--s-24);
+}
+
+.identite-e4 dt {
+  color: var(--text-3);
+}
+
+.identite-e4 dd {
+  color: var(--text);
 }
 
 td a {

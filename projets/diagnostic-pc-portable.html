@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- commun:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141415">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<!-- /commun:head -->
+<title>Diagnostic d'un PC portable qui ne démarre plus — Portfolio Nathan Rama</title>
+<meta name="description" content="Stage BTS SIO : diagnostic par élimination d&#x27;un PC portable bloqué sur un écran bleu, panne localisée sur le disque dur, suivi du client dans le ticket et devis de réparation.">
+</head>
+<body>
+<!-- commun:entete -->
+<a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+<header class="site">
+  <div class="bandeau">
+    <a href="../index.html" class="marque" aria-label="Nathan Rama, accueil">
+      <span class="marque-monogramme" aria-hidden="true">N</span>
+      <span class="marque-texte">
+        <span class="marque-nom">Nathan Rama</span>
+        <span class="marque-role">BTS SIO SISR · 2ème année</span>
+      </span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <button id="burger" class="btn-burger" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <ul id="menu-principal">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../projets/index.html" aria-current="true">Projets</a></li>
+        <li><a href="../tableau-e4.html">Tableau E4</a></li>
+        <li><a href="../veille.html">Veille</a></li>
+        <li><a href="../cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /commun:entete -->
+<main id="contenu">
+<article class="fiche">
+  <header class="fiche-entete">
+    <p class="fiche-reperes">
+    <span class="etiquette-e4">E4·05</span>
+    <span class="badge-niveau">Intervention en atelier</span>
+    </p>
+    <h1>Diagnostic d'un PC portable qui ne démarre plus</h1>
+    <p class="fiche-meta">Stage 1re année · PC PRO TECH · ticket #4279</p>
+  </header>
+<section><h2>Catégorie</h2><p>Stage / support et maintenance</p></section>
+<section><h2>Période</h2><p>Pendant le stage de 1re année chez PC PRO TECH</p></section>
+<section><h2>Contexte</h2><p>Un client dépose un PC portable ASUS qui ne démarre plus sous Windows. La demande est suivie dans l'outil de tickets de l'entreprise.</p></section>
+<section><h2>Objectifs</h2><p>Trouver la cause de la panne, tenir le client informé et lui proposer une réparation chiffrée.</p></section>
+<section><h2>Environnement technique</h2><p>PC portable ASUS (4 Go de RAM soudée, disque dur mécanique), BIOS, disque de test de l'atelier, outil de tickets.</p></section>
+<section><h2>Mon rôle</h2><p>Diagnostic mené en atelier avec l'équipe. J'ai rédigé le rapport de diagnostic et répondu au client dans le ticket.</p></section>
+<section><h2>Actions réalisées</h2><ul><li>Constater les symptômes : bruit mécanique, écran bleu MEMORY_MANAGEMENT, réparation automatique en boucle</li><li>Démarrer sur le BIOS (F2) : la machine reste stable et détecte bien ses 4 Go de RAM</li><li>Vérifier la mémoire : soudée à la carte mère, elle ne peut pas être testée en retirant une barrette</li><li>Remplacer temporairement le disque dur par un disque de test : la machine redevient stable</li><li>Conclure à un disque dur défaillant ; le bruit restant vient du lecteur optique</li><li>Informer le client dans le ticket du délai et des conditions de prise en charge (captures 01 et 02)</li><li>Proposer un devis : nouveau disque (SSD conseillé), transfert des données personnelles, réinstallation propre de Windows avec la licence enregistrée dans le BIOS</li></ul></section>
+<section><h2>Résultat</h2><p>Panne localisée sur le disque dur, alors que le code d'erreur orientait vers la mémoire.</p></section>
+<section><h2>Compétences du tableau E4</h2><ul><li>Répondre aux incidents et aux demandes d'assistance et d'évolution — Traiter des demandes concernant les services réseau et système, applicatifs</li></ul></section>
+<section><h2>Captures</h2><div><div class="captures">
+<figure><a href="../assets/projets/diagnostic-pc-portable/01-ticket.webp"><img src="../assets/projets/diagnostic-pc-portable/01-ticket.webp" alt="Ticket #4279 « Ordinateur ne démarre pas sur Windows », statut ouvert, formulaire Réception clients, nom du client flouté" width="1280" height="295" loading="lazy" decoding="async"></a><figcaption><span class="meta">01</span>Le ticket dans l'outil de suivi</figcaption></figure>
+<figure><a href="../assets/projets/diagnostic-pc-portable/02-message-client.webp"><img src="../assets/projets/diagnostic-pc-portable/02-message-client.webp" alt="Messages au client : matériel en cours de diagnostic, délai habituel de quatre jours ouvrables, conditions de prise en charge" width="802" height="261" loading="lazy" decoding="async"></a><figcaption><span class="meta">02</span>Message au client</figcaption></figure>
+</div><p class="captures-note">Nom du client et dates masqués. Cliquer pour agrandir.</p></div></section>
+<section><h2>Limites</h2><p>Diagnostic par élimination. Suite donnée au devis : <span class="a-completer">Soon...</span></p></section>
+<section><h2>Confidentialité</h2><p>Nom du client, numéro de série de l'appareil et dates masqués.</p></section>
+<section><h2>Preuves disponibles</h2><p>Rapport de diagnostic et historique du ticket, présentables au jury.</p></section>
+  <p class="fiche-retour"><a href="index.html">← Tous les projets</a></p>
+</article>
+</main>
+<!-- commun:pied -->
+<footer class="site">
+  <div class="pied">
+    <p>Nathan Rama · BTS SIO option SISR · ESUPEC / Lycée Sainte-Marie, Cholet</p>
+    <p class="pied-liens">
+      <a href="mailto:nathan.rama001@gmail.com">nathan.rama001@gmail.com</a>
+      <a href="../security.html">Sécurité du site</a>
+    </p>
+    <p class="pied-copyright">© <span id="annee-courante">2026</span> Nathan Rama</p>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+<!-- /commun:pied -->
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- commun:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141415">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<!-- /commun:head -->
+<title>Migration de l'antivirus ESET vers SentinelOne — Portfolio Nathan Rama</title>
+<meta name="description" content="Stage BTS SIO : participation à la migration des postes clients d&#x27;ESET vers l&#x27;EDR SentinelOne, prise en main de la console multi-sites et paramétrage d&#x27;un site et de sa politique de protection.">
+</head>
+<body>
+<!-- commun:entete -->
+<a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+<header class="site">
+  <div class="bandeau">
+    <a href="../index.html" class="marque" aria-label="Nathan Rama, accueil">
+      <span class="marque-monogramme" aria-hidden="true">N</span>
+      <span class="marque-texte">
+        <span class="marque-nom">Nathan Rama</span>
+        <span class="marque-role">BTS SIO SISR · 2ème année</span>
+      </span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <button id="burger" class="btn-burger" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <ul id="menu-principal">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../projets/index.html" aria-current="true">Projets</a></li>
+        <li><a href="../tableau-e4.html">Tableau E4</a></li>
+        <li><a href="../veille.html">Veille</a></li>
+        <li><a href="../cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /commun:entete -->
+<main id="contenu">
+<article class="fiche">
+  <header class="fiche-entete">
+    <p class="fiche-reperes">
+    <span class="etiquette-e4">E4·08</span>
+    <span class="badge-niveau">Participation à un projet</span>
+    </p>
+    <h1>Migration de l'antivirus ESET vers SentinelOne</h1>
+    <p class="fiche-meta">Stage 1re année · PC PRO TECH · sécurité des postes</p>
+  </header>
+<section><h2>Catégorie</h2><p>Stage / sécurité des postes</p></section>
+<section><h2>Période</h2><p>Pendant le stage de 1re année chez PC PRO TECH</p></section>
+<section><h2>Contexte</h2><p>PC PRO TECH remplace l'antivirus ESET installé chez ses clients par SentinelOne, une solution EDR (détection et réponse sur les postes) avec surveillance managée.</p></section>
+<section><h2>Objectifs</h2><p>Déployer SentinelOne sur les postes des clients et gérer les menaces depuis une seule console.</p></section>
+<section><h2>Environnement technique</h2><p>Console SentinelOne Singularity multi-sites, option Vigilance MDR.</p></section>
+<section><h2>Mon rôle</h2><p>J'ai participé au projet : prise en main de la console et paramétrage d'un site client avec l'assistant.</p></section>
+<section><h2>Actions réalisées</h2><ul><li>Prendre en main la console qui regroupe tous les sites clients et contrôler l'absence de menace non résolue sur 30 jours (capture 01)</li><li>Suivre l'assistant de création d'un site : nom et description, sur un site d'exemple</li><li>Choisir le type de site : licences illimitées, découverte des postes non protégés pour repérer ceux encore sous ESET, surveillance Vigilance MDR (capture 02)</li><li>Définir la politique : menaces avérées en mode Protect avec quarantaine, remédiation et retour arrière ; menaces suspectes en mode Detect, alertes seulement (capture 03)</li></ul></section>
+<section><h2>Résultat</h2><p>Par rapport à ESET : une détection comportementale en plus des signatures, le retour arrière des fichiers chiffrés par un rançongiciel et une seule console pour tous les postes des clients.</p></section>
+<section><h2>Compétences du tableau E4</h2><ul><li>Gérer le patrimoine informatique — Mettre en place et vérifier les niveaux d'habilitation associés à un service</li><li>Répondre aux incidents et aux demandes d'assistance et d'évolution — Traiter des demandes concernant les services réseau et système, applicatifs</li><li>Mettre à disposition des utilisateurs un service informatique — Déployer un service</li></ul></section>
+<section><h2>Captures</h2><div><div class="captures">
+<figure><a href="../assets/projets/migration-sentinelone/01-console.webp"><img src="../assets/projets/migration-sentinelone/01-console.webp" alt="Console SentinelOne : tableau de bord, aucune menace non résolue sur 30 jours, liste des sites floutée" width="1280" height="549" loading="lazy" decoding="async"></a><figcaption><span class="meta">01</span>Tableau de bord de la console</figcaption></figure>
+<figure><a href="../assets/projets/migration-sentinelone/02-type-de-site.webp"><img src="../assets/projets/migration-sentinelone/02-type-de-site.webp" alt="Assistant de création de site, étape Site Type : licences illimitées, Unprotected Endpoints Discovery et Vigilance MDR cochés" width="1280" height="496" loading="lazy" decoding="async"></a><figcaption><span class="meta">02</span>Type de site et options</figcaption></figure>
+<figure><a href="../assets/projets/migration-sentinelone/03-politique.webp"><img src="../assets/projets/migration-sentinelone/03-politique.webp" alt="Assistant de création de site, étape Site Policy : Malicious Threat en Protect, Suspicious Threat en Detect" width="1280" height="508" loading="lazy" decoding="async"></a><figcaption><span class="meta">03</span>Politique de protection du site</figcaption></figure>
+</div><p class="captures-note">Noms des clients, compte utilisateur et volumétrie floutés. Cliquer pour agrandir.</p></div></section>
+<section><h2>Limites</h2><p>Participation à un projet piloté par l'entreprise. L'assistant a été suivi sur un site d'exemple.</p></section>
+<section><h2>Confidentialité</h2><p>Noms des clients, compte utilisateur et nombre de sites et de postes floutés.</p></section>
+<section><h2>Preuves disponibles</h2><p>Compte-rendu d'intervention et captures de la console, présentables au jury.</p></section>
+  <p class="fiche-retour"><a href="index.html">← Tous les projets</a></p>
+</article>
+</main>
+<!-- commun:pied -->
+<footer class="site">
+  <div class="pied">
+    <p>Nathan Rama · BTS SIO option SISR · ESUPEC / Lycée Sainte-Marie, Cholet</p>
+    <p class="pied-liens">
+      <a href="mailto:nathan.rama001@gmail.com">nathan.rama001@gmail.com</a>
+      <a href="../security.html">Sécurité du site</a>
+    </p>
+    <p class="pied-copyright">© <span id="annee-courante">2026</span> Nathan Rama</p>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+<!-- /commun:pied -->
+</body>
+</html>

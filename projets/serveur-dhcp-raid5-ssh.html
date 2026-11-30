@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- commun:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141415">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<!-- /commun:head -->
+<title>Serveur DHCP, RAID 5 et sauvegarde par SSH — Portfolio Nathan Rama</title>
+<meta name="description" content="AP2 du BTS SIO : serveur DHCP (isc-dhcp-server puis Kea) sous Debian 12, volume RAID 5 logiciel avec mdadm et sauvegarde d&#x27;un site web distant par SSH.">
+</head>
+<body>
+<!-- commun:entete -->
+<a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+<header class="site">
+  <div class="bandeau">
+    <a href="../index.html" class="marque" aria-label="Nathan Rama, accueil">
+      <span class="marque-monogramme" aria-hidden="true">N</span>
+      <span class="marque-texte">
+        <span class="marque-nom">Nathan Rama</span>
+        <span class="marque-role">BTS SIO SISR · 2ème année</span>
+      </span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <button id="burger" class="btn-burger" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <ul id="menu-principal">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../projets/index.html" aria-current="true">Projets</a></li>
+        <li><a href="../tableau-e4.html">Tableau E4</a></li>
+        <li><a href="../veille.html">Veille</a></li>
+        <li><a href="../cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /commun:entete -->
+<main id="contenu">
+<article class="fiche">
+  <header class="fiche-entete">
+    <p class="fiche-reperes">
+    <span class="etiquette-e4">E4·03</span>
+    <span class="badge-niveau">Laboratoire</span>
+    </p>
+    <h1>Serveur DHCP, RAID 5 et sauvegarde par SSH</h1>
+    <p class="fiche-meta">Formation · AP2 · machines virtuelles Debian</p>
+  </header>
+<section><h2>Catégorie</h2><p>Formation / atelier professionnel AP2</p></section>
+<section><h2>Période</h2><p><span class="a-completer">Soon...</span></p></section>
+<section><h2>Contexte</h2><p>Atelier professionnel AP2 : mettre en place des services d'infrastructure sur des machines virtuelles Debian 12 dans VirtualBox, pour un réseau de test 192.168.10.0/24 (domaine LogoNet.local).</p></section>
+<section><h2>Objectifs</h2><p>Distribuer les adresses par DHCP, protéger les données sur un volume RAID 5 et y sauvegarder le site d'un serveur web distant par SSH.</p></section>
+<section><h2>Environnement technique</h2><p>Debian 12, VirtualBox, isc-dhcp-server puis Kea DHCP, mdadm, ext4, OpenSSH (scp).</p></section>
+<section><h2>Mon rôle</h2><p>Travaux pratiques réalisés sur mes machines virtuelles et documentés pas à pas.</p></section>
+<section><h2>Actions réalisées</h2><ul><li>Mettre à jour les sources APT et installer isc-dhcp-server</li><li>Donner une adresse fixe au serveur (192.168.10.30) et déclarer l'interface d'écoute enp0s3</li><li>Configurer l'étendue : plage 192.168.10.100 à 192.168.10.200, passerelle 192.168.10.254, DNS 192.168.10.20, domaine LogoNet.local (capture 01)</li><li>Refaire le même service avec Kea DHCP, après une copie de sauvegarde du fichier de configuration d'origine (capture 02)</li><li>Ajouter trois disques virtuels de 5 Go et vérifier leur présence avec lsblk (capture 03)</li><li>Créer sur chacun une partition de type « Linux raid autodetect » avec fdisk</li><li>Assembler la matrice /dev/md0 en RAID 5 avec mdadm et contrôler son état : propre, trois disques actifs sur trois (capture 04)</li><li>Formater le volume en ext4, créer le point de montage /mnt/raid5 et le monter</li><li>Rendre le montage permanent dans /etc/fstab (capture 05)</li><li>Installer SSH sur les deux machines et copier le site du serveur web (/var/www/html) vers le RAID avec scp (capture 06)</li></ul></section>
+<section><h2>Résultat</h2><p>Un serveur DHCP fonctionnel et un volume RAID 5 d'environ 10 Go monté à chaque démarrage, qui supporte la panne d'un disque et reçoit la copie du site.</p></section>
+<section><h2>Compétences du tableau E4</h2><ul><li>Gérer le patrimoine informatique — Recenser et identifier les ressources numériques</li><li>Répondre aux incidents et aux demandes d'assistance et d'évolution — Traiter des demandes concernant les services réseau et système, applicatifs</li><li>Mettre à disposition des utilisateurs un service informatique — Déployer un service</li></ul></section>
+<section><h2>Captures</h2><div><div class="captures">
+<figure><a href="../assets/projets/serveur-dhcp-raid5-ssh/01-dhcpd-conf.webp"><img src="../assets/projets/serveur-dhcp-raid5-ssh/01-dhcpd-conf.webp" alt="Fichier /etc/dhcp/dhcpd.conf : domaine LogoNet.local, serveur DNS 192.168.10.20, durées de bail" width="1099" height="460" loading="lazy" decoding="async"></a><figcaption><span class="meta">01</span>Configuration d'isc-dhcp-server</figcaption></figure>
+<figure><a href="../assets/projets/serveur-dhcp-raid5-ssh/02-kea.webp"><img src="../assets/projets/serveur-dhcp-raid5-ssh/02-kea.webp" alt="Fichier kea-dhcp4.conf : sous-réseau 192.168.10.0/24, pool 192.168.10.100 à 192.168.10.200, options routeur, DNS et domaine" width="1280" height="638" loading="lazy" decoding="async"></a><figcaption><span class="meta">02</span>Configuration de Kea DHCP</figcaption></figure>
+<figure><a href="../assets/projets/serveur-dhcp-raid5-ssh/03-disques.webp"><img src="../assets/projets/serveur-dhcp-raid5-ssh/03-disques.webp" alt="Commande lsblk : disque système sda et trois disques sdb, sdc et sdd de 5 Go" width="412" height="270" loading="lazy" decoding="async"></a><figcaption><span class="meta">03</span>Les trois disques virtuels</figcaption></figure>
+<figure><a href="../assets/projets/serveur-dhcp-raid5-ssh/04-mdadm-detail.webp"><img src="../assets/projets/serveur-dhcp-raid5-ssh/04-mdadm-detail.webp" alt="Commande mdadm --detail /dev/md0 : RAID 5, état clean, trois disques actifs et synchronisés" width="679" height="673" loading="lazy" decoding="async"></a><figcaption><span class="meta">04</span>État de la matrice RAID 5</figcaption></figure>
+<figure><a href="../assets/projets/serveur-dhcp-raid5-ssh/05-fstab.webp"><img src="../assets/projets/serveur-dhcp-raid5-ssh/05-fstab.webp" alt="Fichier /etc/fstab avec la ligne de montage de /dev/md0 sur /mnt/raid5 en ext4" width="1201" height="719" loading="lazy" decoding="async"></a><figcaption><span class="meta">05</span>Montage permanent dans fstab</figcaption></figure>
+<figure><a href="../assets/projets/serveur-dhcp-raid5-ssh/06-scp.webp"><img src="../assets/projets/serveur-dhcp-raid5-ssh/06-scp.webp" alt="Commande scp -r copiant /var/www/html du serveur web vers /mnt/raid5/html_backup" width="997" height="108" loading="lazy" decoding="async"></a><figcaption><span class="meta">06</span>Sauvegarde du site par SSH</figcaption></figure>
+</div><p class="captures-note">Captures des terminaux des machines virtuelles. Cliquer pour agrandir.</p></div></section>
+<section><h2>Limites</h2><p>Laboratoire virtuel. La sauvegarde est lancée à la main : l'automatisation par script et tâche planifiée reste à faire.</p></section>
+<section><h2>Confidentialité</h2><p>Réseau de test en adresses privées, aucune donnée réelle.</p></section>
+<section><h2>Preuves disponibles</h2><p>Documents pas à pas avec la capture de chaque commande, présentables au jury.</p></section>
+  <p class="fiche-retour"><a href="index.html">← Tous les projets</a></p>
+</article>
+</main>
+<!-- commun:pied -->
+<footer class="site">
+  <div class="pied">
+    <p>Nathan Rama · BTS SIO option SISR · ESUPEC / Lycée Sainte-Marie, Cholet</p>
+    <p class="pied-liens">
+      <a href="mailto:nathan.rama001@gmail.com">nathan.rama001@gmail.com</a>
+      <a href="../security.html">Sécurité du site</a>
+    </p>
+    <p class="pied-copyright">© <span id="annee-courante">2026</span> Nathan Rama</p>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+<!-- /commun:pied -->
+</body>
+</html>
