@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Anonymise une capture d'écran avant publication : floute des zones, recadre,
-redimensionne à 1280 px de large, ajoute un voile de flou léger sur toute l'image
-(presque lisible, pour qu'un tiers ne puisse pas la reprendre comme sienne)
-et exporte en WebP sans aucune métadonnée.
+redimensionne à 1280 px de large et exporte en WebP sans aucune métadonnée.
+Options : --voile (flou léger sur toute l'image) et --filigrane (NRCBY au centre),
+réservées aux captures faciles à réutiliser, comme celle de l'analyse .NET.
 
     python3 scripts/anonymiser.py assets/brut/capture.png assets/projets/<fiche>/01-titre.webp \
         --recadrer 0,120,1365,718 --flouter 1100,122,1365,162 --masquer 0,600,400,720
@@ -91,7 +91,7 @@ def main():
     parser.add_argument('--filigrane', action='store_true',
                         help='ajoute un filigrane centré « NRCBY / github.com/NRCBY », adouci et semi-transparent')
     parser.add_argument('--voile', type=float, default=None,
-                        help="flou léger sur toute l'image (rayon en px). Par défaut 1.0 si l'image fait 1000 px de large ou plus, 1.3 sinon ; 0 pour le désactiver")
+                        help="flou léger sur toute l'image (rayon en px, par exemple 1.0) ; désactivé par défaut pour garder les captures nettes")
     args = parser.parse_args()
 
     # exif_transpose : les photos de téléphone gardent le bon sens une fois les métadonnées retirées
@@ -104,8 +104,8 @@ def main():
         image = image.crop(args.recadrer)
     if image.width > args.largeur:
         image = image.resize((args.largeur, round(image.height * args.largeur / image.width)), Image.LANCZOS)
-    # Voile : la capture reste presque lisible mais ne peut pas être reprise telle quelle par un tiers.
-    rayon = args.voile if args.voile is not None else (1.0 if image.width >= 1000 else 1.3)
+    # Voile optionnel : la capture reste presque lisible mais ne peut pas être reprise telle quelle.
+    rayon = args.voile or 0
     if rayon > 0:
         image = image.filter(ImageFilter.GaussianBlur(rayon))
     if args.filigrane:

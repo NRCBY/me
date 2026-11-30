@@ -685,11 +685,6 @@ p {
   margin-top: var(--s-4);
 }
 
-@media (min-width: 1024px) {
-  .captures {
-    grid-template-columns: 1fr 1fr;
-  }
-}
 
 .captures figure {
   display: flex;
@@ -714,6 +709,7 @@ p {
   display: block;
   width: auto;
   max-width: 100%;
+  max-height: 720px;
   height: auto;
   margin-inline: auto;
 }
