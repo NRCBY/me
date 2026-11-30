@@ -17,8 +17,51 @@ Les originaux restent dans assets/brut/ (ignoré par git, jamais publié).
 Prérequis : pip install pillow
 """
 import argparse
-from PIL import Image, ImageFilter, ImageOps
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageStat
 
+FILIGRANE = ('Nathan Rama · Portfolio BTS SIO', 'nrcby.github.io/me')
+POLICE = Path(__file__).resolve().parent.parent / 'fonts' / 'Geist-Variable.woff2'
+
+
+def police(taille):
+    try:
+        f = ImageFont.truetype(str(POLICE), taille)
+        try:
+            f.set_variation_by_name('Medium')
+        except Exception:
+            pass
+        return f
+    except Exception:
+        return ImageFont.load_default(size=taille)
+
+
+def filigrane(image):
+    """Filigrane centré, adouci et semi-transparent : visible sans gêner la lecture.
+    Blanc sur fond sombre, noir sur fond clair, pour rester propre sur les deux."""
+    largeur, hauteur = image.size
+    t1 = max(13, round(min(largeur * 0.045, hauteur * 0.2)))
+    t2 = max(10, round(t1 * 0.62))
+    f1, f2 = police(t1), police(t2)
+    calque = Image.new('RGBA', image.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(calque)
+    b1 = d.textbbox((0, 0), FILIGRANE[0], font=f1)
+    b2 = d.textbbox((0, 0), FILIGRANE[1], font=f2)
+    ecart = round(t1 * 0.35)
+    total = (b1[3] - b1[1]) + ecart + (b2[3] - b2[1])
+    y = (hauteur - total) // 2
+    # luminosité moyenne de la zone du filigrane
+    zone = image.convert('L').crop((largeur // 4, max(0, y - t1), largeur * 3 // 4, min(hauteur, y + total + t1)))
+    clair = ImageStat.Stat(zone).mean[0] > 140
+    couleur = (0, 0, 0, 42) if clair else (255, 255, 255, 64)
+    for texte, f, b in ((FILIGRANE[0], f1, b1), (FILIGRANE[1], f2, b2)):
+        x = (largeur - (b[2] - b[0])) // 2 - b[0]
+        d.text((x, y - b[1]), texte, font=f, fill=couleur)
+        y += (b[3] - b[1]) + ecart
+    calque = calque.filter(ImageFilter.GaussianBlur(0.5))
+    base = image.convert('RGBA')
+    base.alpha_composite(calque)
+    return base.convert('RGB')
 
 def boite(texte):
     valeurs = tuple(int(v) for v in texte.split(','))
@@ -45,6 +88,8 @@ def main():
     parser.add_argument('--masquer', type=boite, action='append', default=[],
                         help='zone à cacher entièrement par un aplat sombre, pour un arrière-plan sans rapport (répétable)')
     parser.add_argument('--largeur', type=int, default=1280)
+    parser.add_argument('--filigrane', action='store_true',
+                        help='ajoute un filigrane centré « Nathan Rama · Portfolio BTS SIO », adouci et semi-transparent')
     parser.add_argument('--voile', type=float, default=None,
                         help="flou léger sur toute l'image (rayon en px). Par défaut 1.0 si l'image fait 1000 px de large ou plus, 1.3 sinon ; 0 pour le désactiver")
     args = parser.parse_args()
@@ -63,6 +108,8 @@ def main():
     rayon = args.voile if args.voile is not None else (1.0 if image.width >= 1000 else 1.3)
     if rayon > 0:
         image = image.filter(ImageFilter.GaussianBlur(rayon))
+    if args.filigrane:
+        image = filigrane(image)
     image.save(args.sortie, 'WEBP', quality=86, method=6)
     print(f'{args.sortie}  {image.width}×{image.height}  (width="{image.width}" height="{image.height}")')
 
