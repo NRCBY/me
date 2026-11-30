@@ -1,3 +1,5 @@
+> **Document historique (octobre 2026).** Le design décrit ici (palette violette, indigo, cyan) a été remplacé en novembre 2026. Les règles actuelles sont dans [DESIGN.md](DESIGN.md) et [MAINTENANCE.md](MAINTENANCE.md).
+
 # REFACTORING ARCHITECTURE & DESIGN SYSTEM — PORTFOLIO NATHAN RAMA
 
 **Date :** Octobre 2026  

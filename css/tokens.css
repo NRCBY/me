@@ -1,91 +1,100 @@
 /* ==========================================================================
-   DESIGN TOKENS — Quiet Premium Violet
-   Palette ultra-stricte · Typographie éditoriale · Contrastes WCAG AA
+   TOKENS — « Console de baie »
+   Graphite neutre, un seul accent ambre (LED d'activité), Geist + Geist Mono.
+   Règles complètes : DESIGN.md. Ne pas ajouter de couleur hors de ce fichier.
    ========================================================================== */
 
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  /* Noirs profonds minéraux */
-  --bg-base:         #08070B;
-  --bg-elevated:     #0E0D12;
-  --bg-overlay:      #15131A;
-  --bg-surface-hover:#1A1822;
+  /* Surfaces — rampe graphite, du plus profond au plus élevé */
+  --bg-sunken:   #0f0f10;  /* console, zones en retrait */
+  --bg:          #141415;  /* fond de page */
+  --surface:     #19191b;  /* cartes */
+  --raised:      #232325;  /* ligne active, champ, bouton secondaire */
+  --raised-hover:#2a2a2d;
+  --surface-hover:#1c1c1e; /* carte cliquable survolée */
+  --white:       #ffffff;  /* survol du bouton principal */
 
-  /* Bordures subtiles (1px) */
-  --border-subtle:   rgba(255, 255, 255, 0.06);
-  --border-default:  rgba(255, 255, 255, 0.10);
-  --border-strong:   rgba(255, 255, 255, 0.16);
+  /* Filets (hairlines) : texte principal à 8 % et 14 % */
+  --line:        rgba(237, 237, 237, 0.08);
+  --line-strong: rgba(237, 237, 237, 0.14);
 
-  /* Famille Violet Unique (Joyau rare < 5% surface) */
-  --violet-500:      #8B5CF6;
-  --violet-400:      #A78BFA;
-  --violet-600:      #7C3AED;
-  --violet-glow:     rgba(139, 92, 246, 0.15);
-  --violet-tint:     rgba(139, 92, 246, 0.08);
-  --focus-ring:      #8B5CF6;
+  /* Texte — trois rôles seulement */
+  --text:   #ededed;  /* principal */
+  --text-2: #a1a1a6;  /* secondaire */
+  --text-3: #85858b;  /* discret : méta, légendes, icônes (≥ 4.5:1 sur --surface) */
 
-  /* Textes & Hiérarchie en 4 Niveaux (Anti-Excel) */
-  --text-primary:    #F4F4F5;
-  --text-secondary:  #A1A1AA;
-  --text-tertiary:   #71717A;
-  --text-quaternary: #52525B;
+  /* Accent unique — ambre « LED d'activité ». Quelques % de l'écran maximum. */
+  --accent:     #f0a33a;
+  --accent-ink: #141415;  /* texte posé sur l'accent (contraste 8.8:1) */
 
-  /* Sémantique sobre */
-  --color-success:   #22C55E;
-  --color-warning:   #F59E0B;
-  --color-error:     #EF4444;
+  /* Sémantique, atténuée */
+  --positive: #4cc38a;
+  --negative: #e5484d;
 
-  /* Typographie - Geist / Inter stack */
-  --font-sans: -apple-system, BlinkMacSystemFont, "Geist", "Inter Display", "Inter", system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "Fira Code", Menlo, monospace;
+  /* Typographie */
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  /* Échelle Typographique */
-  --text-eyebrow: 0.75rem;   /* 12px */
-  --text-small:   0.875rem;  /* 14px */
-  --text-body:    1rem;      /* 16px */
-  --text-intro:   1.125rem;  /* 18px */
-  --text-h3:      1.375rem;  /* 22px */
-  --text-h2:      2.25rem;   /* 36px */
-  --text-h1:      3.5rem;    /* 56px */
-  --text-display: 4.5rem;    /* 72px */
+  --fs-12: 0.75rem;
+  --fs-13: 0.8125rem;
+  --fs-14: 0.875rem;
+  --fs-15: 0.9375rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-20: 1.25rem;
+  --fs-28: 1.75rem;
+  --fs-36: 2.25rem;
+  --fs-hero: clamp(2.25rem, 1.1rem + 3.8vw, 3.75rem); /* 36 → 60 px */
 
-  /* Espacement Stricte (4/8/12/16/24/32/48/64/96/128/160) */
-  --space-4:   0.25rem;
-  --space-8:   0.5rem;
-  --space-12:  0.75rem;
-  --space-16:  1rem;
-  --space-24:  1.5rem;
-  --space-32:  2rem;
-  --space-48:  3rem;
-  --space-64:  4rem;
-  --space-96:  6rem;
-  --space-128: 8rem;
-  --space-160: 10rem;
+  /* Espacement — grille de 4 px */
+  --s-4: 0.25rem;
+  --s-8: 0.5rem;
+  --s-12: 0.75rem;
+  --s-16: 1rem;
+  --s-20: 1.25rem;
+  --s-24: 1.5rem;
+  --s-32: 2rem;
+  --s-40: 2.5rem;
+  --s-48: 3rem;
+  --s-64: 4rem;
+  --s-80: 5rem;
+  --s-96: 6rem;
+  --s-128: 8rem;
 
-  /* Rayons géométriques (8/12/16/999) */
-  --radius-sm:   8px;
-  --radius-md:   12px;
-  --radius-lg:   16px;
-  --radius-pill: 999px;
+  /* Rayons — par taille, rayon imbriqué = extérieur − padding (min 4) */
+  --r-tag: 4px;     /* étiquette E4, keycap */
+  --r-chip: 6px;    /* puces de compétence, badge de niveau */
+  --r-ctrl: 8px;    /* boutons, liens de nav, champs */
+  --r-card: 14px;   /* cartes */
+  --r-panel: 16px;  /* console, tableaux, fiches */
 
-  /* Ombres diffuses douces */
-  --shadow-sm:   0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md:   0 4px 16px rgba(0, 0, 0, 0.35);
-  --shadow-lg:   0 12px 40px rgba(0, 0, 0, 0.45);
-  --shadow-glow: 0 0 40px rgba(139, 92, 246, 0.15);
+  /* Mise en page */
+  --container: 1120px;
+  --header-h: 64px;
 
-  /* Motion & Durées */
-  --ease-fast: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-slow: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-fast: 150ms;
-  --duration-base: 220ms;
-  --duration-slow: 500ms;
-  /* Échelle globale de Stacking Context (z-index) */
-  --z-negative: -1;
-  --z-base: 1;
-  --z-elevated: 10;
-  --z-dropdown: 50;
+  /* Mouvement — une seule courbe */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms;   /* survol, pression */
+  --t-menu: 200ms;   /* menus */
+  --t-enter: 400ms;  /* apparition au chargement */
+
+  /* Empilement */
   --z-sticky: 100;
-  --z-overlay: 200;
-  --z-modal: 300;
-
+  --z-skip: 1000;
 }

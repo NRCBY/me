@@ -1,75 +1,115 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<!-- commun:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141415">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<meta name="theme-color" content="#0A0A0B">
+<link rel="preload" href="../fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<!-- /commun:head -->
 <title>Projets — Portfolio Nathan Rama</title>
 <meta name="description" content="Réalisations BTS SIO SISR : stages, PPE, projets personnels et veille.">
-<meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+<!-- commun:entete -->
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
 <header class="site">
   <div class="bandeau">
-    <div>
-      <p class="titre-metier">Nathan Rama — Étudiant en BTS SIO 2ème année option SISR</p>
-    </div>
+    <a href="../index.html" class="marque" aria-label="Nathan Rama, accueil">
+      <span class="marque-monogramme" aria-hidden="true">N</span>
+      <span class="marque-texte">
+        <span class="marque-nom">Nathan Rama</span>
+        <span class="marque-role">BTS SIO SISR · 2ème année</span>
+      </span>
+    </a>
     <nav aria-label="Navigation principale">
-      <button id="burger" class="btn-burger" aria-expanded="false" aria-controls="menu-principal" aria-label="Menu de navigation">Menu</button>
+      <button id="burger" class="btn-burger" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
       <ul id="menu-principal">
-        <li><a href="../index.html">Accueil</a></li><li><a href="../cv.html">CV</a></li><li><a href="index.html" class="actif" aria-current="page">Projets</a></li><li><a href="../tableau-e4.html">Tableau E4</a></li><li><a href="../veille.html">Veille</a></li>
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../projets/index.html" aria-current="page">Projets</a></li>
+        <li><a href="../tableau-e4.html">Tableau E4</a></li>
+        <li><a href="../veille.html">Veille</a></li>
+        <li><a href="../cv.html">CV</a></li>
       </ul>
     </nav>
   </div>
 </header>
+<!-- /commun:entete -->
 <main id="contenu">
-<h1>Projets et réalisations</h1>
-<p class="note">Chaque fiche précise le contexte, mon rôle réel, les limites et les mesures de confidentialité.
-Les mentions <span class="a-completer">Soon...</span> seront renseignées avant l'épreuve E4 avec des données exactes et vérifiées.</p>
-<div class="grille"><div class="carte">
-<h3><a href="stage-pcprotech.html" rel="noopener noreferrer">Stage — Administration systèmes et réseaux</a></h3>
-<p class="fiche-meta">Stage BTS SIO · 11 juin – 24 juillet 2026</p>
-<p>Stage de 1re année chez PC PRO TECH (Les Herbiers), entreprise de services informatiques.</p>
-</div><div class="carte">
-<h3><a href="mfa-stage.html" rel="noopener noreferrer">Règles MFA en contexte de stage</a></h3>
-<p class="fiche-meta">Stage / Sécurité des accès · Stage BTS 2026</p>
-<p>Observation et application des règles d'utilisation de l'authentification multifacteur en entreprise.</p>
-</div><div class="carte">
-<h3><a href="maquette-packet-tracer.html" rel="noopener noreferrer">Maquette réseau Cisco Packet Tracer</a></h3>
-<p class="fiche-meta">Formation / Projet personnel · Soon...</p>
-<p>Conception, configuration et test d'une petite infrastructure réseau simulée.</p>
-</div><div class="carte">
-<h3><a href="administration-windows-linux.html" rel="noopener noreferrer">Découverte de l'administration Windows et Linux</a></h3>
-<p class="fiche-meta">Formation · Soon...</p>
-<p>Prise en main de l'administration d'un poste et d'un serveur en environnement de laboratoire.</p>
-</div><div class="carte">
-<h3><a href="analyse-executable-net.html" rel="noopener noreferrer">Première analyse d'un exécutable Windows (.NET)</a></h3>
-<p class="fiche-meta">Projet personnel — apprentissage · Soon...</p>
-<p>Découverte de l'analyse statique : décompilation C# avec dnSpy, inspection PE et recherche d'indices d'obfuscation avec Detect It Easy.</p>
-</div><div class="carte">
-<h3><a href="osint-renseignement.html" rel="noopener noreferrer">OSINT et cycle du renseignement</a></h3>
-<p class="fiche-meta">Projet personnel / Veille · En cours</p>
-<p>Apprentissage du cycle du renseignement appliqué à l'OSINT : planification, collecte, traitement, analyse, diffusion.</p>
-</div><div class="carte">
-<h3><a href="veille-owasp-top10.html" rel="noopener noreferrer">Veille OWASP Top 10</a></h3>
-<p class="fiche-meta">Veille cybersécurité · Soon...</p>
-<p>Étude des risques applicatifs web les plus courants et des mesures de prévention associées.</p>
-</div><div class="carte">
-<h3><a href="opsec.html" rel="noopener noreferrer">Sensibilisation à l'OPSEC</a></h3>
-<p class="fiche-meta">Projet personnel / Veille · Soon...</p>
-<p>Application des principes de réduction de l'exposition d'informations personnelles et techniques dans mes publications.</p>
-</div></div>
+<header class="entete-page">
+  <p class="surtitre">8 réalisations · dossier E4</p>
+  <h1>Projets et réalisations</h1>
+  <p class="intro">Chaque fiche précise le contexte, mon rôle réel, les limites et les mesures de confidentialité. Les champs marqués <span class="a-completer">Soon...</span> seront remplis avant l'épreuve E4 avec des données exactes et vérifiées.</p>
+</header>
+<ol class="sommaire">
+  <li>
+    <span class="etiquette-e4">E4·01</span>
+    <h2><a href="stage-pcprotech.html">Stage — Administration systèmes et réseaux</a></h2>
+    <p>Stage de 1re année chez PC PRO TECH (Les Herbiers), entreprise de services informatiques.</p>
+    <p class="meta">Stage BTS SIO · 11 juin – 24 juillet 2026</p>
+  </li>
+  <li>
+    <span class="etiquette-e4">E4·02</span>
+    <h2><a href="mfa-stage.html">Règles MFA en contexte de stage</a></h2>
+    <p>Observation et application des règles d'utilisation de l'authentification multifacteur en entreprise.</p>
+    <p class="meta">Stage / Sécurité des accès · Stage BTS 2026</p>
+  </li>
+  <li>
+    <span class="etiquette-e4">E4·03</span>
+    <h2><a href="maquette-packet-tracer.html">Maquette réseau Cisco Packet Tracer</a></h2>
+    <p>Conception, configuration et test d'une petite infrastructure réseau simulée.</p>
+    <p class="meta">Formation / Projet personnel · <span class="a-completer">Soon...</span></p>
+  </li>
+  <li>
+    <span class="etiquette-e4">E4·04</span>
+    <h2><a href="administration-windows-linux.html">Découverte de l'administration Windows et Linux</a></h2>
+    <p>Prise en main de l'administration d'un poste et d'un serveur en environnement de laboratoire.</p>
+    <p class="meta">Formation · <span class="a-completer">Soon...</span></p>
+  </li>
+  <li>
+    <span class="etiquette-e4">E4·05</span>
+    <h2><a href="analyse-executable-net.html">Première analyse d'un exécutable Windows (.NET)</a></h2>
+    <p>Découverte de l'analyse statique : décompilation C# avec dnSpy, inspection PE et recherche d'indices d'obfuscation avec Detect It Easy.</p>
+    <p class="meta">Projet personnel — apprentissage · <span class="a-completer">Soon...</span></p>
+  </li>
+  <li>
+    <span class="etiquette-e4">E4·06</span>
+    <h2><a href="osint-renseignement.html">OSINT et cycle du renseignement</a></h2>
+    <p>Apprentissage du cycle du renseignement appliqué à l'OSINT : planification, collecte, traitement, analyse, diffusion.</p>
+    <p class="meta">Projet personnel / Veille · En cours</p>
+  </li>
+  <li>
+    <span class="etiquette-e4">E4·07</span>
+    <h2><a href="veille-owasp-top10.html">Veille OWASP Top 10</a></h2>
+    <p>Étude des risques applicatifs web les plus courants et des mesures de prévention associées.</p>
+    <p class="meta">Veille cybersécurité · <span class="a-completer">Soon...</span></p>
+  </li>
+  <li>
+    <span class="etiquette-e4">E4·08</span>
+    <h2><a href="opsec.html">Sensibilisation à l'OPSEC</a></h2>
+    <p>Application des principes de réduction de l'exposition d'informations personnelles et techniques dans mes publications.</p>
+    <p class="meta">Projet personnel / Veille · <span class="a-completer">Soon...</span></p>
+  </li>
+</ol>
 </main>
+<!-- commun:pied -->
 <footer class="site">
-  <p>Nathan Rama — Étudiant en BTS SIO 2ème année option SISR · ESUPEC / Lycée Sainte-Marie, Cholet · <span id="annee-courante"></span></p>
-  <p>Contact : <a href="mailto:nathan.rama001@gmail.com" rel="noopener noreferrer">nathan.rama001@gmail.com</a> · <a href="../security.html" rel="noopener noreferrer">Sécurité du site</a></p>
+  <div class="pied">
+    <p>Nathan Rama · BTS SIO option SISR · ESUPEC / Lycée Sainte-Marie, Cholet</p>
+    <p class="pied-liens">
+      <a href="mailto:nathan.rama001@gmail.com">nathan.rama001@gmail.com</a>
+      <a href="../security.html">Sécurité du site</a>
+    </p>
+    <p class="pied-copyright">© <span id="annee-courante">2026</span> Nathan Rama</p>
+  </div>
 </footer>
 <script src="../js/main.js" defer></script>
+<!-- /commun:pied -->
 </body>
 </html>

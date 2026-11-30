@@ -1,56 +1,37 @@
 /**
  * Nathan Rama — BTS SIO SISR
- * Motion performant, IntersectionObserver avec stagger 60ms
+ * Seul script du site : menu mobile accessible + année du pied de page.
+ * Aucune dépendance, aucune injection de HTML, aucune animation en boucle.
  */
 (function () {
   'use strict';
 
   var burger = document.getElementById('burger');
-  var nav = document.getElementById('menu-principal');
+  var menu = document.getElementById('menu-principal');
 
-  if (burger && nav) {
+  function fermer(rendreFocus) {
+    menu.classList.remove('ouvert');
+    burger.setAttribute('aria-expanded', 'false');
+    if (rendreFocus) burger.focus();
+  }
+
+  if (burger && menu) {
     burger.addEventListener('click', function () {
-      var ouvert = nav.classList.toggle('ouvert');
+      var ouvert = menu.classList.toggle('ouvert');
       burger.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('ouvert')) {
-        nav.classList.remove('ouvert');
-        burger.setAttribute('aria-expanded', 'false');
-        burger.focus();
+      if (e.key === 'Escape' && menu.classList.contains('ouvert')) fermer(true);
+    });
+
+    document.addEventListener('click', function (e) {
+      if (menu.classList.contains('ouvert') && !menu.contains(e.target) && e.target !== burger) {
+        fermer(false);
       }
     });
   }
 
   var annee = document.getElementById('annee-courante');
-  if (annee) {
-    annee.textContent = String(new Date().getFullYear());
-  }
-
-  // Apparition élégante avec décalage de 60ms
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          var el = entry.target;
-          var delay = el.getAttribute('data-delay') || 0;
-          setTimeout(function () {
-            el.classList.add('is-revealed');
-          }, delay);
-          observer.unobserve(el);
-        }
-      });
-    }, {
-      rootMargin: '0px 0px -40px 0px',
-      threshold: 0.05
-    });
-
-    var targets = document.querySelectorAll('.hero-banner, .featured-card, .carte, .fiche, .page-section');
-    targets.forEach(function (el, index) {
-      el.classList.add('reveal-item');
-      el.setAttribute('data-delay', (index % 4) * 60);
-      observer.observe(el);
-    });
-  }
+  if (annee) annee.textContent = String(new Date().getFullYear());
 })();

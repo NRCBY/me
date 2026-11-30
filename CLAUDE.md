@@ -1,0 +1,22 @@
+# Consignes pour les assistants IA (Claude, Codex, etc.)
+
+Portfolio BTS SIO SISR de Nathan Rama, en HTML statique publié par GitHub Pages (`main` → https://nrcby.github.io/me/).
+
+## À lire avant toute modification
+- `DESIGN.md` : charte visuelle et rédactionnelle (direction, couleurs, typographie, composants).
+- `MAINTENANCE.md` : structure du dépôt et commandes.
+- `CHECKLIST-PUBLICATION.md` : règles de confidentialité et d'honnêteté.
+
+## Règles impératives
+1. **Ne jamais modifier** le contenu entre `<!-- commun:… -->` et `<!-- /commun:… -->` dans une page. Il faut modifier `partials/`, puis lancer `node scripts/site.mjs synchro`.
+2. Toujours terminer par `node scripts/site.mjs verifier`, qui doit afficher « Aucune erreur ».
+3. Aucune couleur, taille ou durée en dur : utiliser les variables de `css/tokens.css`.
+4. Aucun attribut `style=""`, aucun script en ligne, aucun `innerHTML`, aucune dépendance ni CDN.
+5. **Honnêteté** : ne jamais inventer de compétence, de date, d'outil ou de résultat. Une information inconnue s'écrit `<span class="a-completer">Soon...</span>`. Les projets de cybersécurité sont présentés comme des apprentissages, jamais comme une expertise.
+6. **Confidentialité** : aucun nom de personne, de client, d'IP réelle ou de machine interne. Le téléphone et l'adresse ne sont jamais publiés.
+7. Pas d'emoji, pas de point d'exclamation, casse de phrase, graisses 400 et 500 seulement.
+8. Les numéros E4 (`E4·01` à `E4·NN`) doivent rester identiques entre `projets/index.html`, les fiches, `tableau-e4.html` et l'accueil.
+9. Nouvelle fiche : `node scripts/site.mjs nouvelle-fiche <slug> "<Titre>" <n°>`.
+
+## Revue de design
+Le skill [unslop](https://github.com/heydamir/unslop) est déclaré dans `.claude/settings.json`. Pour une nouvelle passe de design, lancer `/unslop` en mode « polish » (le site est déjà conforme) en reprenant la direction de `DESIGN.md` plutôt qu'en en inventant une nouvelle.

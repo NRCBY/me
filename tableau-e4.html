@@ -1,41 +1,52 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<!-- commun:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141415">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#0A0A0B">
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<!-- /commun:head -->
 <title>Tableau de synthèse E4 — Nathan Rama</title>
 <meta name="description" content="Tableau de synthèse des réalisations pour l'épreuve E4 du BTS SIO SISR.">
-<meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<!-- commun:entete -->
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
 <header class="site">
   <div class="bandeau">
-    <div class="brand-wrapper">
-      <div class="brand-monogram">N</div>
-      <div class="brand-meta">
-        <a href="index.html" class="brand-title">Nathan Rama</a>
-        <span class="titre-metier">BTS SIO SISR · 2ème année</span>
-      </div>
-    </div>
+    <a href="index.html" class="marque" aria-label="Nathan Rama, accueil">
+      <span class="marque-monogramme" aria-hidden="true">N</span>
+      <span class="marque-texte">
+        <span class="marque-nom">Nathan Rama</span>
+        <span class="marque-role">BTS SIO SISR · 2ème année</span>
+      </span>
+    </a>
     <nav aria-label="Navigation principale">
-      <button id="burger" class="btn-burger" aria-expanded="false" aria-controls="menu-principal" aria-label="Menu de navigation">Menu</button>
+      <button id="burger" class="btn-burger" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
       <ul id="menu-principal">
-        <li><a href="index.html">Accueil</a></li><li><a href="cv.html">CV</a></li><li><a href="projets/index.html">Projets</a></li><li><a href="tableau-e4.html">Tableau E4</a></li><li><a href="veille.html">Veille</a></li>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="projets/index.html">Projets</a></li>
+        <li><a href="tableau-e4.html" aria-current="page">Tableau E4</a></li>
+        <li><a href="veille.html">Veille</a></li>
+        <li><a href="cv.html">CV</a></li>
       </ul>
     </nav>
   </div>
 </header>
+<!-- /commun:entete -->
 <main id="contenu">
-<h1>Tableau de synthèse — Épreuve E4</h1>
-<p class="alerte"><strong>Honneteté :</strong> seules les compétences réellement démontrées (action, preuve, documentation) sont cochées.
+<header class="entete-page">
+  <h1>Tableau de synthèse — Épreuve E4</h1>
+<p class="alerte"><strong>Honnêteté :</strong> seules les compétences réellement démontrées (action, preuve, documentation) sont cochées.
 Les cases <span class="a-completer">Soon...</span> seront validées uniquement si une preuve existe.</p>
+</header>
 <div class="table-responsive">
 <table>
 <caption>Réalisations et compétences mobilisées — BTS SIO 2ème année option SISR</caption>
@@ -44,14 +55,31 @@ Les cases <span class="a-completer">Soon...</span> seront validées uniquement s
 <th scope="col">Compétences bloc Support</th><th scope="col">Compétences SISR</th><th scope="col">Compétences Cybersécurité</th>
 <th scope="col">Productions associées</th><th scope="col">Confidentialité</th><th scope="col">Fiche détaillée</th>
 </tr></thead>
-<tbody><tr><td>1</td><td>Stage — Administration systèmes et réseaux (PC PRO TECH)</td><td>11/06–24/07/2026</td><td>Stage BTS 1re année</td><td>Entreprise de services informatiques (Vendée)</td><td>Soon...</td><td>Soon...</td><td>Soon...</td><td>Soon...</td><td>Après validation tuteur</td><td>projets/stage-pcprotech.html</td></tr><tr><td>2</td><td>Règles MFA en contexte de stage</td><td>Stage 2026</td><td>Stage / sécurité des accès</td><td>Application des règles d'authentification</td><td>Soon...</td><td>Soon...</td><td>Sécuriser les accès (observation/application) ; sensibilisation</td><td>Soon...</td><td>Anonymisé</td><td>projets/mfa-stage.html</td></tr><tr><td>3</td><td>Maquette réseau Cisco Packet Tracer</td><td>Soon...</td><td>Formation / personnel</td><td>Maquette pédagogique simulée</td><td>Tester une solution</td><td>Maquette Packet Tracer ; documenter une infrastructure</td><td>—</td><td>.pkt, schéma, plan d'adressage fictif</td><td>Fictif, sans donnée réelle</td><td>projets/maquette-packet-tracer.html</td></tr><tr><td>4</td><td>Administration Windows / Linux (labo)</td><td>Soon...</td><td>Formation</td><td>Laboratoire de TP</td><td>Soon...</td><td>Installer/configurer un système ; administrer Windows et Linux</td><td>Soon...</td><td>Soon...</td><td>Machines de TP</td><td>projets/administration-windows-linux.html</td></tr><tr><td>5</td><td>Analyse statique d'un exécutable .NET</td><td>Soon...</td><td>Projet personnel</td><td>Laboratoire autorisé, VM isolée</td><td>Réaliser une veille technologique</td><td>—</td><td>Détection (apprentissage) ; sensibilisation</td><td>Fiche d'analyse <span class='a-completer'>Soon...</span></td><td>Laboratoire autorisé</td><td>projets/analyse-executable-net.html</td></tr><tr><td>6</td><td>OSINT et cycle du renseignement</td><td>En cours</td><td>Projet personnel / veille</td><td>Données fictives ou publiques autorisées</td><td>Réaliser une veille technologique</td><td>—</td><td>Analyse de risques simples ; protection des données ; OPSEC</td><td>Fiche méthodologique <span class='a-completer'>Soon...</span></td><td>Fictif/anonymisé</td><td>projets/osint-renseignement.html</td></tr><tr><td>7</td><td>Veille OWASP Top 10</td><td>Soon...</td><td>Veille</td><td>Ressources publiques OWASP</td><td>Réaliser une veille technologique</td><td>—</td><td>Prise en compte de la sécurité ; prévention (étude) ; bonnes pratiques</td><td>Fiches de veille <span class='a-completer'>Soon...</span></td><td>Sources publiques</td><td>projets/veille-owasp-top10.html</td></tr><tr><td>8</td><td>Sensibilisation OPSEC</td><td>Soon...</td><td>Projet personnel</td><td>Application au portfolio</td><td>—</td><td>—</td><td>Protection des données personnelles ; confidentialité ; sensibilisation</td><td>Checklist OPSEC</td><td>Ce site</td><td>projets/opsec.html</td></tr></tbody>
+<tbody>
+<tr><td>01</td><td>Stage — Administration systèmes et réseaux (PC PRO TECH)</td><td>11/06–24/07/2026</td><td>Stage BTS 1re année</td><td>Entreprise de services informatiques (Vendée)</td><td><span class="a-completer">Soon...</span></td><td><span class="a-completer">Soon...</span></td><td><span class="a-completer">Soon...</span></td><td><span class="a-completer">Soon...</span></td><td>Après validation tuteur</td><td><a href="projets/stage-pcprotech.html">E4·01</a></td></tr>
+<tr><td>02</td><td>Règles MFA en contexte de stage</td><td>Stage 2026</td><td>Stage / sécurité des accès</td><td>Application des règles d'authentification</td><td><span class="a-completer">Soon...</span></td><td><span class="a-completer">Soon...</span></td><td>Sécuriser les accès (observation/application) ; sensibilisation</td><td><span class="a-completer">Soon...</span></td><td>Anonymisé</td><td><a href="projets/mfa-stage.html">E4·02</a></td></tr>
+<tr><td>03</td><td>Maquette réseau Cisco Packet Tracer</td><td><span class="a-completer">Soon...</span></td><td>Formation / personnel</td><td>Maquette pédagogique simulée</td><td>Tester une solution</td><td>Maquette Packet Tracer ; documenter une infrastructure</td><td>—</td><td>.pkt, schéma, plan d'adressage fictif</td><td>Fictif, sans donnée réelle</td><td><a href="projets/maquette-packet-tracer.html">E4·03</a></td></tr>
+<tr><td>04</td><td>Administration Windows / Linux (labo)</td><td><span class="a-completer">Soon...</span></td><td>Formation</td><td>Laboratoire de TP</td><td><span class="a-completer">Soon...</span></td><td>Installer/configurer un système ; administrer Windows et Linux</td><td><span class="a-completer">Soon...</span></td><td><span class="a-completer">Soon...</span></td><td>Machines de TP</td><td><a href="projets/administration-windows-linux.html">E4·04</a></td></tr>
+<tr><td>05</td><td>Analyse statique d'un exécutable .NET</td><td><span class="a-completer">Soon...</span></td><td>Projet personnel</td><td>Laboratoire autorisé, VM isolée</td><td>Réaliser une veille technologique</td><td>—</td><td>Détection (apprentissage) ; sensibilisation</td><td>Fiche d'analyse <span class="a-completer">Soon...</span></td><td>Laboratoire autorisé</td><td><a href="projets/analyse-executable-net.html">E4·05</a></td></tr>
+<tr><td>06</td><td>OSINT et cycle du renseignement</td><td>En cours</td><td>Projet personnel / veille</td><td>Données fictives ou publiques autorisées</td><td>Réaliser une veille technologique</td><td>—</td><td>Analyse de risques simples ; protection des données ; OPSEC</td><td>Fiche méthodologique <span class="a-completer">Soon...</span></td><td>Fictif/anonymisé</td><td><a href="projets/osint-renseignement.html">E4·06</a></td></tr>
+<tr><td>07</td><td>Veille OWASP Top 10</td><td><span class="a-completer">Soon...</span></td><td>Veille</td><td>Ressources publiques OWASP</td><td>Réaliser une veille technologique</td><td>—</td><td>Prise en compte de la sécurité ; prévention (étude) ; bonnes pratiques</td><td>Fiches de veille <span class="a-completer">Soon...</span></td><td>Sources publiques</td><td><a href="projets/veille-owasp-top10.html">E4·07</a></td></tr>
+<tr><td>08</td><td>Sensibilisation OPSEC</td><td><span class="a-completer">Soon...</span></td><td>Projet personnel</td><td>Application au portfolio</td><td>—</td><td>—</td><td>Protection des données personnelles ; confidentialité ; sensibilisation</td><td>Checklist OPSEC</td><td>Ce site</td><td><a href="projets/opsec.html">E4·08</a></td></tr>
+</tbody>
 </table>
 </div>
 </main>
+<!-- commun:pied -->
 <footer class="site">
-  <p>Nathan Rama — Étudiant en BTS SIO 2ème année option SISR · ESUPEC / Lycée Sainte-Marie, Cholet · <span id="annee-courante"></span></p>
-  <p>Contact : <a href="mailto:nathan.rama001@gmail.com" rel="noopener noreferrer">nathan.rama001@gmail.com</a> · <a href="security.html" rel="noopener noreferrer">Sécurité du site</a></p>
+  <div class="pied">
+    <p>Nathan Rama · BTS SIO option SISR · ESUPEC / Lycée Sainte-Marie, Cholet</p>
+    <p class="pied-liens">
+      <a href="mailto:nathan.rama001@gmail.com">nathan.rama001@gmail.com</a>
+      <a href="security.html">Sécurité du site</a>
+    </p>
+    <p class="pied-copyright">© <span id="annee-courante">2026</span> Nathan Rama</p>
+  </div>
 </footer>
 <script src="js/main.js" defer></script>
+<!-- /commun:pied -->
 </body>
 </html>

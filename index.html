@@ -1,44 +1,43 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<!-- commun:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nathan Rama — BTS SIO SISR · Infrastructures & Systèmes</title>
-<meta name="description" content="Portfolio de Nathan Rama, étudiant en BTS SIO 2ème année option SISR : architectures réseaux, administration systèmes, sécurité et réalisations techniques.">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#08070B">
-
+<meta name="theme-color" content="#141415">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-
-<!-- Open Graph & Social -->
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<!-- /commun:head -->
+<title>Nathan Rama — BTS SIO SISR · Systèmes et réseaux</title>
+<meta name="description" content="Portfolio de Nathan Rama, étudiant en BTS SIO option SISR à Cholet : maquettes réseau, labos Windows et Linux, stage chez PC PRO TECH et veille sécurité.">
 <meta property="og:title" content="Nathan Rama — BTS SIO SISR">
-<meta property="og:description" content="Infrastructures réseaux, administration systèmes et cybersécurité.">
+<meta property="og:description" content="Systèmes et réseaux, de la maquette au stage. Labos, stage et veille sécurité, documentés pour l'épreuve E4.">
 <meta property="og:image" content="https://nrcby.github.io/me/og-image.png">
 <meta property="og:url" content="https://nrcby.github.io/me/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-
-<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<!-- commun:entete -->
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
-
 <header class="site">
   <div class="bandeau">
-    <div class="brand-wrapper">
-      <div class="brand-monogram">N</div>
-      <div class="brand-meta">
-        <a href="index.html" class="brand-title">Nathan Rama</a>
-        <span class="titre-metier">BTS SIO SISR · 2ème année</span>
-      </div>
-    </div>
+    <a href="index.html" class="marque" aria-label="Nathan Rama, accueil">
+      <span class="marque-monogramme" aria-hidden="true">N</span>
+      <span class="marque-texte">
+        <span class="marque-nom">Nathan Rama</span>
+        <span class="marque-role">BTS SIO SISR · 2ème année</span>
+      </span>
+    </a>
     <nav aria-label="Navigation principale">
-      <button id="burger" class="btn-burger" aria-expanded="false" aria-controls="menu-principal" aria-label="Menu de navigation">Menu</button>
+      <button id="burger" class="btn-burger" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
       <ul id="menu-principal">
-        <li><a href="index.html" class="actif" aria-current="page">Accueil</a></li>
+        <li><a href="index.html" aria-current="page">Accueil</a></li>
         <li><a href="projets/index.html">Projets</a></li>
         <li><a href="tableau-e4.html">Tableau E4</a></li>
         <li><a href="veille.html">Veille</a></li>
@@ -47,127 +46,130 @@
     </nav>
   </div>
 </header>
-
+<!-- /commun:entete -->
 <main id="contenu">
-  <!-- SECTION HERO ASYMÉTRIQUE -->
-  <section class="hero-banner">
-    <div class="eyebrow-container">
-      <span class="eyebrow-trait"></span>
-      <span class="eyebrow-text">Architecture Réseau & Systèmes</span>
+<section class="hero">
+  <div class="apparition">
+    <p class="surtitre">BTS SIO option SISR · ESUPEC Cholet</p>
+    <h1 class="hero-titre">Systèmes et réseaux, de la maquette au stage</h1>
+    <p class="intro">Étudiant en 2ème année de BTS SIO option SISR. Ce portfolio rassemble mes labos, mon stage chez PC PRO TECH et ma veille sécurité, avec pour chaque réalisation ce que j'ai réellement fait.</p>
+    <div class="actions">
+      <a href="projets/index.html" class="btn">Voir les projets</a>
+      <a href="mailto:nathan.rama001@gmail.com" class="btn btn-secondaire">Me contacter</a>
     </div>
-    <h1 class="hero-title">Construire des réseaux résilients et sécurisés.</h1>
-    <p class="hero-desc">
-      Étudiant en <strong>BTS SIO option SISR</strong> à l'ESUPEC Cholet.
-      Spécialisé en administration systèmes Linux et Windows Server, segmentation VLAN,
-      durcissement d'infrastructures et politiques d'accès d'entreprise.
-    </p>
-    <div class="hero-actions">
-      <a href="projets/index.html" class="btn">Explorer mes projets ↗</a>
-      <a href="mailto:nathan.rama001@gmail.com" class="btn btn-secondary">Me contacter</a>
-      <a href="cv.html" class="btn btn-secondary">Consulter le CV</a>
+  </div>
+
+  <figure class="console" aria-label="Résumé du parcours">
+    <figcaption class="console-barre">
+      <span>console · sw-portfolio</span>
+      <span>9600 8N1</span>
+    </figcaption>
+    <div class="console-corps">
+      <p class="console-ligne"><span class="console-invite">nathan-rama#</span> show profil</p>
+      <dl class="console-sortie">
+        <dt>formation</dt><dd>BTS SIO option SISR, ESUPEC Cholet</dd>
+        <dt>stage</dt><dd>PC PRO TECH · 11/06 → 24/07/2026</dd>
+        <dt>labos</dt><dd>Cisco Packet Tracer · Windows · Linux</dd>
+        <dt>veille</dt><dd>OWASP Top 10 · CERT-FR · OSINT · OPSEC</dd>
+        <dt>dossier E4</dt><dd><a href="tableau-e4.html">8 réalisations</a></dd>
+      </dl>
+      <p class="console-ligne"><span class="console-invite">nathan-rama#</span><span class="console-curseur" aria-hidden="true"></span></p>
     </div>
-  </section>
+  </figure>
+</section>
 
-  <!-- SECTION PROJET MAJEUR (FEATURED CARD) -->
-  <section class="page-section">
-    <div class="eyebrow-container">
-      <span class="eyebrow-trait"></span>
-      <span class="eyebrow-text">Réalisation Majeure · Stage</span>
+<section class="section" aria-labelledby="titre-realisations">
+  <div class="section-entete">
+    <div>
+      <p class="surtitre">Réalisations</p>
+      <h2 class="section-titre" id="titre-realisations">Le stage et les labos</h2>
     </div>
-    
-    <div class="featured-card">
-      <div class="badge-status">
-        <span class="status-dot"></span>
-        <span>Stage Entreprise · 2026</span>
-      </div>
-      <h3><a href="projets/stage-pcprotech.html">Déploiement d'infrastructure & support chez PC PRO TECH</a></h3>
-      <p>
-        Immersion au cœur de l'assistance et de la maintenance d'infrastructures informatiques d'entreprise.
-        Diagnostic d'incidents complexes, télé-assistance, sécurisation des accès et observation de politiques d'authentification multifacteur.
-      </p>
-      <div class="featured-meta">
-        <span>Windows Server</span>
-        <span>·</span>
-        <span>Active Directory</span>
-        <span>·</span>
-        <span>MFA</span>
-        <span>·</span>
-        <span>Support IT</span>
-        <span style="margin-left: auto;"><a href="projets/stage-pcprotech.html" style="color:var(--violet-400); text-decoration:none;">Consulter la fiche détaillée ↗</a></span>
-      </div>
+    <a class="lien-fleche" href="projets/index.html">Les 8 fiches →</a>
+  </div>
+
+  <article class="carte carte-lien carte-vedette">
+    <div class="carte-haut">
+      <span class="etiquette-e4">E4·01</span>
+      <span class="meta">Stage · 11 juin – 24 juillet 2026</span>
     </div>
-
-    <!-- GRILLE DUO 2 COLONNES (LABS & SÉCURITÉ) -->
-    <div class="grille-duo">
-      <div class="carte">
-        <div>
-          <span class="badge-status">Lab Technique</span>
-          <h3><a href="projets/maquette-packet-tracer.html">Maquette Réseau Cisco Packet Tracer</a></h3>
-          <p>Conception d'une architecture inter-sites avec segmentation LAN/VLAN, routage dynamique, serveurs DHCP/DNS et contrôle d'accès par ACL.</p>
-        </div>
-        <div class="featured-meta">
-          <span>Routage VLAN</span>
-          <span>·</span>
-          <span>Cisco</span>
-          <a href="projets/maquette-packet-tracer.html" style="margin-left:auto; color:var(--violet-400); text-decoration:none;">Fiche ↗</a>
-        </div>
-      </div>
-
-      <div class="carte">
-        <div>
-          <span class="badge-status">Administration</span>
-          <h3><a href="projets/administration-windows-linux.html">Lab Systèmes Windows Server & Debian</a></h3>
-          <p>Mise en place d'un domaine Active Directory, stratégies de groupe (GPO), services d'annuaire et automatisation de tâches récurrentes via scripts PowerShell et Bash.</p>
-        </div>
-        <div class="featured-meta">
-          <span>Active Directory</span>
-          <span>·</span>
-          <span>Linux</span>
-          <a href="projets/administration-windows-linux.html" style="margin-left:auto; color:var(--violet-400); text-decoration:none;">Fiche ↗</a>
-        </div>
-      </div>
+    <h3><a href="projets/stage-pcprotech.html">Stage systèmes et réseaux chez PC PRO TECH</a></h3>
+    <p>Six semaines de stage de 1re année dans une entreprise de services informatiques des Herbiers, encadré par le tuteur d'entreprise. Les règles d'authentification multifacteur observées pendant le stage ont leur propre fiche. Le détail des missions sera publié après validation du tuteur.</p>
+    <div class="carte-pied">
+      <span class="meta">Systèmes et réseaux · MFA · 6 semaines</span>
+      <span class="lien-fleche" aria-hidden="true">Lire la fiche →</span>
     </div>
-  </section>
+  </article>
 
-  <!-- SECTION COMPÉTENCES & DOMAINES D'EXPERTISE -->
-  <section class="page-section">
-    <div class="eyebrow-container">
-      <span class="eyebrow-trait"></span>
-      <span class="eyebrow-text">Domaines d'Intervention</span>
+  <div class="grille-duo">
+    <article class="carte carte-lien">
+      <div class="carte-haut">
+        <span class="etiquette-e4">E4·03</span>
+        <span class="meta">Formation · environnement simulé</span>
+      </div>
+      <h3><a href="projets/maquette-packet-tracer.html">Maquette réseau Cisco Packet Tracer</a></h3>
+      <p>Concevoir, configurer et tester une petite infrastructure : adressage, segmentation, services et connectivité, avec un plan d'adressage fictif.</p>
+      <div class="carte-pied">
+        <span class="meta">Packet Tracer · Adressage · Segmentation</span>
+      </div>
+    </article>
+
+    <article class="carte carte-lien">
+      <div class="carte-haut">
+        <span class="etiquette-e4">E4·04</span>
+        <span class="meta">Formation · laboratoire de TP</span>
+      </div>
+      <h3><a href="projets/administration-windows-linux.html">Administration Windows et Linux en labo</a></h3>
+      <p>Administrer un poste et un serveur : comptes, permissions, mises à jour, services, journaux, réseau et pare-feu local.</p>
+      <div class="carte-pied">
+        <span class="meta">Windows · Debian / Ubuntu</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titre-domaines">
+  <div class="section-entete">
+    <div>
+      <p class="surtitre">Référentiel SISR</p>
+      <h2 class="section-titre" id="titre-domaines">Ce que je pratique</h2>
     </div>
-    <h2 class="section-heading">Expertise technique & Référentiel SISR</h2>
+  </div>
 
-    <div class="grille-duo">
-      <div class="carte">
-        <h3>Systèmes & Automatisation</h3>
-        <p>Administration approfondie d'environnements Microsoft Windows Server (AD DS, GPO, DNS, DHCP) et distributions Linux (Debian, Ubuntu Server). Écriture de scripts d'exploitation et de déploiement (PowerShell, Bash).</p>
+  <ul class="liste-reglee">
+    <li>
+      <h3>Systèmes</h3>
+      <div><p>Administration de postes et de serveurs Windows et Linux en laboratoire : comptes, permissions, services, journaux et pare-feu local.</p></div>
+    </li>
+    <li>
+      <h3>Réseaux</h3>
+      <div><p>Maquettes Cisco Packet Tracer : plan d'adressage, segmentation, services réseau et tests de connectivité, en environnement simulé.</p></div>
+    </li>
+    <li>
+      <h3>Cybersécurité, en apprentissage</h3>
+      <div><p>Veille OWASP Top 10, cycle du renseignement appliqué à l'OSINT, OPSEC appliquée à ce site et première analyse statique d'un exécutable .NET en laboratoire autorisé.</p></div>
+    </li>
+    <li>
+      <h3>Épreuve E4</h3>
+      <div>
+        <p>Les 8 réalisations, les compétences mobilisées et les preuves disponibles, réunies dans un seul tableau.</p>
+        <p><a class="lien-fleche" href="tableau-e4.html">Ouvrir le tableau E4 →</a></p>
       </div>
-
-      <div class="carte">
-        <h3>Réseaux & Télécommunications</h3>
-        <p>Architecture de réseaux locaux d'entreprise, plan d'adressage IPv4/IPv6, découpage en sous-réseaux, commutateurs managés, routage inter-VLAN et protocoles de supervision.</p>
-      </div>
-
-      <div class="carte">
-        <h3>Cybersécurité Opérationnelle</h3>
-        <p>Mise en conformité des règles d'hygiène informatique (ANSSI), principes OPSEC, sensibilisation au top 10 OWASP, analyse statique de code et méthodes de collecte en sources ouvertes (OSINT).</p>
-      </div>
-
-      <div class="carte">
-        <h3>Épreuves Officielles du BTS</h3>
-        <p>Documentation des compétences certifiées pour l'épreuve E4 et synthèse globale du parcours scolaire et professionnel.</p>
-        <p style="margin-top:auto;"><a href="tableau-e4.html" style="color:var(--violet-400); text-decoration:none;">Accéder au Tableau de synthèse E4 ↗</a></p>
-      </div>
-    </div>
-  </section>
+    </li>
+  </ul>
+</section>
 </main>
-
+<!-- commun:pied -->
 <footer class="site">
-  <p>Nathan Rama — Étudiant en BTS SIO SISR (2024–2026) · Cholet</p>
-  <p>Contact : <a href="mailto:nathan.rama001@gmail.com">nathan.rama001@gmail.com</a> · <a href="security.html">Sécurité du site</a></p>
-  <p style="font-size: 12px; margin-top: 16px;">© <span id="annee-courante"></span> Nathan Rama · Tous droits réservés.</p>
+  <div class="pied">
+    <p>Nathan Rama · BTS SIO option SISR · ESUPEC / Lycée Sainte-Marie, Cholet</p>
+    <p class="pied-liens">
+      <a href="mailto:nathan.rama001@gmail.com">nathan.rama001@gmail.com</a>
+      <a href="security.html">Sécurité du site</a>
+    </p>
+    <p class="pied-copyright">© <span id="annee-courante">2026</span> Nathan Rama</p>
+  </div>
 </footer>
-
 <script src="js/main.js" defer></script>
+<!-- /commun:pied -->
 </body>
 </html>

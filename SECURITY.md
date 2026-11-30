@@ -9,12 +9,13 @@ données, aucune API privée, aucun formulaire, aucune clé, aucun tracker.
 
 - HTML sémantique, CSS autonome, un seul fichier JS sans dépendance.
 - Aucun `innerHTML` : tout le contenu est en HTML statique.
-- Headers (selon hébergeur, voir `_headers` / `.htaccess`) :
-  - `Content-Security-Policy` restrictive (`default-src 'self'`),
-  - `X-Content-Type-Options: nosniff`,
-  - `Referrer-Policy: strict-origin-when-cross-origin`,
-  - `Permissions-Policy` restrictive,
-  - `X-Frame-Options: DENY`.
+- Headers HTTP : GitHub Pages ne permet pas de les personnaliser. Les fichiers
+  `_headers` et `.htaccess` ont donc été retirés (octobre 2026). En cas de changement
+  d'hébergeur, appliquer : `Content-Security-Policy: default-src 'self'`,
+  `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`,
+  `Permissions-Policy` restrictive, `X-Frame-Options: DENY`.
+- Polices auto-hébergées (`fonts/`) : aucune requête vers un domaine tiers.
+- Contrôle automatique des règles (`node scripts/site.mjs verifier`, GitHub Action).
 - Liens externes : `rel="noopener noreferrer"`.
 - `.gitignore` excluant secrets, `.env`, clés SSH et captures brutes.
 - Données personnelles limitées : téléphone et adresse postale non publiés.

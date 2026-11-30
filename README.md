@@ -1,27 +1,34 @@
 # Nathan Rama — Portfolio BTS SIO SISR
 
-> Portfolio personnel d'ingénierie réseaux et systèmes d'information, déployé sur GitHub Pages.
+Portfolio de l'option SISR (systèmes et réseaux) : stage, labos, veille sécurité et tableau de synthèse de l'épreuve E4.
 
-[![Site Status](https://img.shields.io/badge/Status-Online-8B5CF6?style=flat-square)](https://nrcby.github.io/me/)
-[![Design System](https://img.shields.io/badge/Design-Quiet%20Premium%20Violet-08070B?style=flat-square&logo=visualstudiocode)](DESIGN.md)
-[![Accessibility](https://img.shields.io/badge/WCAG-2.1%20AA-22C55E?style=flat-square)](DESIGN.md)
+**En ligne : [nrcby.github.io/me](https://nrcby.github.io/me/)**
 
-## 🌐 Aperçu & URL en production
-- **Lien de consultation :** [https://nrcby.github.io/me/](https://nrcby.github.io/me/)
+## Stack
+- HTML statique et sémantique, CSS découpé en trois fichiers (tokens, layout, composants), un seul petit fichier JS. Aucune dépendance, aucun CDN, aucun tracker.
+- Polices Geist et Geist Mono hébergées dans le dépôt.
+- Publication par GitHub Pages depuis la branche `main`.
 
-## 🛠️ Stack Technique
-- **Frontend :** HTML5 Sémantique, CSS3 Modulaire (Design Tokens), Vanilla JS natif (zéro dépendance externe).
-- **Design System :** *Quiet Premium Violet* — palette minérale noire (`#08070B`), accent unique violet-500 (`#8B5CF6`), typographie éditoriale contrastée.
-- **Hébergement :** GitHub Pages avec déploiement continu sur la branche `main`.
+## Documentation
+| Fichier | Contenu |
+| --- | --- |
+| [DESIGN.md](DESIGN.md) | Charte graphique et rédactionnelle « Console de baie » |
+| [MAINTENANCE.md](MAINTENANCE.md) | Structure du dépôt, commandes, tâches courantes, retour arrière |
+| [CHECKLIST-PUBLICATION.md](CHECKLIST-PUBLICATION.md) | À cocher avant chaque mise en ligne |
+| [SECURITY.md](SECURITY.md) | Politique de sécurité du site |
+| [CLAUDE.md](CLAUDE.md) | Consignes pour les assistants IA |
+| [REFACTOR.md](REFACTOR.md) | Historique : refonte d'octobre 2026 |
 
-## 📁 Structure du Projet
-- `css/tokens.css` : Définition des variables de couleurs, d'espacements (grille 4/8px) et d'échelles typographiques.
-- `css/layout.css` : Géométrie du site, en-tête sticky à flou optique, conteneurs et rythme vertical aéré.
-- `css/components.css` : Primitives de boutons, cartes asymétriques, badges pulsing et tables E4.
-- `js/main.js` : Détection de l'intersection observer pour les transitions d'entrée (stagger 60ms) et navigation mobile accessible.
-- `projets/` : Fiches techniques détaillant les projets de BTS et les réalisations en entreprise.
-- `tableau-e4.html` : Tableau de synthèse officiel des compétences SISR.
-- `DESIGN.md` : Charte graphique détaillée et documentation du système de design.
+## En bref
+```bash
+node scripts/site.mjs synchro    # après une modification de partials/
+node scripts/site.mjs verifier   # avant chaque commit
+node scripts/site.mjs nouvelle-fiche <slug> "<Titre>" <n°E4>
+```
+
+## Historique
+- **Novembre 2026** : refonte du design avec la méthode [unslop](https://github.com/heydamir/unslop) de Damir Sokolovsky (CC BY 4.0). Rampe graphite, accent ambre, Geist, contenus réalignés sur les fiches, blocs communs centralisés et vérification automatique. L'ancienne version est conservée dans la branche `backup-avant-unslop`.
+- **Octobre 2026** : refonte de la structure (voir [REFACTOR.md](REFACTOR.md)).
 
 ---
 © 2026 Nathan Rama · ESUPEC Cholet
