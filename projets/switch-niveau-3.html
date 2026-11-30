@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- commun:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141415">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<!-- /commun:head -->
+<title>Récupération d'accès à un switch Cisco de niveau 3 — Portfolio Nathan Rama</title>
+<meta name="description" content="Stage BTS SIO : récupération de l&#x27;accès à l&#x27;interface web d&#x27;un switch Cisco Catalyst WS-C3850-24P par le port console, sans perdre sa configuration.">
+</head>
+<body>
+<!-- commun:entete -->
+<a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+<header class="site">
+  <div class="bandeau">
+    <a href="../index.html" class="marque" aria-label="Nathan Rama, accueil">
+      <span class="marque-monogramme" aria-hidden="true">N</span>
+      <span class="marque-texte">
+        <span class="marque-nom">Nathan Rama</span>
+        <span class="marque-role">BTS SIO SISR · 2ème année</span>
+      </span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <button id="burger" class="btn-burger" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <ul id="menu-principal">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../projets/index.html" aria-current="true">Projets</a></li>
+        <li><a href="../tableau-e4.html">Tableau E4</a></li>
+        <li><a href="../veille.html">Veille</a></li>
+        <li><a href="../cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /commun:entete -->
+<main id="contenu">
+<article class="fiche">
+  <header class="fiche-entete">
+    <p class="fiche-reperes">
+    <span class="etiquette-e4">E4·06</span>
+    <span class="badge-niveau">Intervention en atelier</span>
+    </p>
+    <h1>Récupération d'accès à un switch Cisco de niveau 3</h1>
+    <p class="fiche-meta">Stage 1re année · PC PRO TECH · Cisco Catalyst 3850</p>
+  </header>
+<section><h2>Catégorie</h2><p>Stage / réseau</p></section>
+<section><h2>Période</h2><p>Pendant le stage de 1re année chez PC PRO TECH</p></section>
+<section><h2>Contexte</h2><p>Un switch Cisco Catalyst de niveau 3 n'est plus administrable : le mot de passe de son interface web est inconnu, et une remise à zéro précédente, mal faite, n'avait pas effacé sa configuration.</p></section>
+<section><h2>Objectifs</h2><p>Retrouver l'accès à l'interface web du switch sans perdre la configuration existante, puis vérifier qu'il est de nouveau administrable.</p></section>
+<section><h2>Environnement technique</h2><p>Cisco Catalyst WS-C3850-24P (switch de niveau 3, 24 ports PoE+, Cisco IOS XE 16.12), câble console USB, PuTTY.</p></section>
+<section><h2>Mon rôle</h2><p>J'ai mené la manipulation en console et documenté la procédure.</p></section>
+<section><h2>Actions réalisées</h2><ul><li>Repérer le port série du câble console dans le Gestionnaire de périphériques (capture 02)</li><li>Ouvrir une session série dans PuTTY à 9600 bauds (capture 03)</li><li>Démarrer le switch en mode récupération : bouton MODE maintenu à la mise sous tension, jusqu'à l'invite switch:</li><li>Démarrer en ignorant la configuration de démarrage (SWITCH_IGNORE_STARTUP_CFG=1), puis recharger la configuration existante en mémoire (copy startup-config running-config)</li><li>Recréer un compte administrateur de niveau 15 et le mot de passe enable</li><li>Activer l'authentification locale et l'interface web (ip http server, ip http secure-server)</li><li>Rétablir le démarrage normal, enregistrer la configuration (write memory) et redémarrer</li><li>Donner une adresse à l'interface VLAN 1 pour tester l'accès (capture 04), puis se connecter à l'interface web (captures 05 et 06)</li><li>Contrôler le modèle et la version avec show version, et l'état des interfaces avec show ip interface brief</li></ul></section>
+<section><h2>Résultat</h2><p>Accès à l'interface web du switch retrouvé, avec la configuration existante conservée.</p></section>
+<section><h2>Compétences du tableau E4</h2><p>Aucune compétence cochée pour cette ligne dans le tableau E4 pour l'instant : <span class="a-completer">Soon...</span></p></section>
+<section><h2>Captures</h2><div><div class="captures">
+<figure><a href="../assets/projets/switch-niveau-3/01-switch-console.webp"><img src="../assets/projets/switch-niveau-3/01-switch-console.webp" alt="Switch Cisco Catalyst relié par câble console à un ordinateur portable" width="900" height="1200" loading="lazy" decoding="async"></a><figcaption><span class="meta">01</span>Le switch relié en console</figcaption></figure>
+<figure><a href="../assets/projets/switch-niveau-3/02-port-com.webp"><img src="../assets/projets/switch-niveau-3/02-port-com.webp" alt="Gestionnaire de périphériques Windows : périphérique série USB sur le port COM4" width="1165" height="844" loading="lazy" decoding="async"></a><figcaption><span class="meta">02</span>Port série du câble console</figcaption></figure>
+<figure><a href="../assets/projets/switch-niveau-3/03-putty.webp"><img src="../assets/projets/switch-niveau-3/03-putty.webp" alt="Configuration PuTTY : connexion série sur COM4 à 9600 bauds" width="668" height="658" loading="lazy" decoding="async"></a><figcaption><span class="meta">03</span>Session série dans PuTTY</figcaption></figure>
+<figure><a href="../assets/projets/switch-niveau-3/04-vlan-https.webp"><img src="../assets/projets/switch-niveau-3/04-vlan-https.webp" alt="Console du switch : adresse sur l&#x27;interface VLAN 1, activation de ip http server et ip http secure-server, enregistrement" width="926" height="365" loading="lazy" decoding="async"></a><figcaption><span class="meta">04</span>Interface VLAN de test et interface web, adresse floutée</figcaption></figure>
+<figure><a href="../assets/projets/switch-niveau-3/05-interface-web.webp"><img src="../assets/projets/switch-niveau-3/05-interface-web.webp" alt="Tableau de bord de l&#x27;interface web Cisco WS-C3850-24P : utilisation du processeur et de la mémoire" width="1280" height="586" loading="lazy" decoding="async"></a><figcaption><span class="meta">05</span>Interface web de nouveau accessible</figcaption></figure>
+<figure><a href="../assets/projets/switch-niveau-3/06-menu-configuration.webp"><img src="../assets/projets/switch-niveau-3/06-menu-configuration.webp" alt="Menu Configuration de l&#x27;interface web Cisco : interfaces, couche 2, services, protocoles de routage" width="1280" height="585" loading="lazy" decoding="async"></a><figcaption><span class="meta">06</span>Menu de configuration</figcaption></figure>
+</div><p class="captures-note">Identifiants, adresses IP et numéros de série non publiés. Cliquer pour agrandir.</p></div></section>
+<section><h2>Limites</h2><p>L'interface web reste aussi accessible en HTTP pendant le test : en production, il faudrait la limiter à HTTPS et en restreindre l'accès par une ACL.</p></section>
+<section><h2>Confidentialité</h2><p>Identifiants, adresses IP, adresse MAC et numéros de série du switch non publiés.</p></section>
+<section><h2>Preuves disponibles</h2><p>Procédure et captures dans mon rapport de stage, présentables au jury.</p></section>
+  <p class="fiche-retour"><a href="index.html">← Tous les projets</a></p>
+</article>
+</main>
+<!-- commun:pied -->
+<footer class="site">
+  <div class="pied">
+    <p>Nathan Rama · BTS SIO option SISR · ESUPEC / Lycée Sainte-Marie, Cholet</p>
+    <p class="pied-liens">
+      <a href="mailto:nathan.rama001@gmail.com">nathan.rama001@gmail.com</a>
+      <a href="../security.html">Sécurité du site</a>
+    </p>
+    <p class="pied-copyright">© <span id="annee-courante">2026</span> Nathan Rama</p>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+<!-- /commun:pied -->
+</body>
+</html>

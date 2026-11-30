@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- commun:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141415">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<!-- /commun:head -->
+<title>Sauvegarde et restauration automatisées d'une base MariaDB — Portfolio Nathan Rama</title>
+<meta name="description" content="BTS SIO 2e année : sauvegarde quotidienne d&#x27;une base MariaDB vers un serveur distant par scp et clé SSH, avec horodatage, cron, durcissement de SSH et script de restauration.">
+</head>
+<body>
+<!-- commun:entete -->
+<a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+<header class="site">
+  <div class="bandeau">
+    <a href="../index.html" class="marque" aria-label="Nathan Rama, accueil">
+      <span class="marque-monogramme" aria-hidden="true">N</span>
+      <span class="marque-texte">
+        <span class="marque-nom">Nathan Rama</span>
+        <span class="marque-role">BTS SIO SISR · 2ème année</span>
+      </span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <button id="burger" class="btn-burger" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <ul id="menu-principal">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../projets/index.html" aria-current="true">Projets</a></li>
+        <li><a href="../tableau-e4.html">Tableau E4</a></li>
+        <li><a href="../veille.html">Veille</a></li>
+        <li><a href="../cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /commun:entete -->
+<main id="contenu">
+<article class="fiche">
+  <header class="fiche-entete">
+    <p class="fiche-reperes">
+    <span class="etiquette">TP</span>
+    <span class="badge-niveau">Laboratoire</span>
+    </p>
+    <h1>Sauvegarde et restauration automatisées d'une base MariaDB</h1>
+    <p class="fiche-meta">Formation 2e année · novembre 2026 · Debian</p>
+  </header>
+<section><h2>Catégorie</h2><p>Formation / travaux pratiques de 2e année</p></section>
+<section><h2>Période</h2><p>Novembre 2026</p></section>
+<section><h2>Contexte</h2><p>Cas Axesy, fabricant de panneaux lumineux : l'entreprise veut automatiser la sauvegarde de sa base de données Main_data. Simulation sur deux machines virtuelles Debian, un serveur de base de données et un serveur de sauvegarde.</p></section>
+<section><h2>Objectifs</h2><p>Sauvegarder la base chaque jour à 1 h vers le serveur distant sans jamais écraser la sauvegarde précédente, et pouvoir la restaurer, avec deux scripts lancés par un utilisateur dédié.</p></section>
+<section><h2>Environnement technique</h2><p>Debian, MariaDB, phpMyAdmin, mysqldump, OpenSSH (clés, scp), cron, scripts Bash.</p></section>
+<section><h2>Mon rôle</h2><p>Travaux pratiques réalisés sur mes deux machines virtuelles et documentés pas à pas, erreurs comprises.</p></section>
+<section><h2>Actions réalisées</h2><ul><li>Créer la base Main_data et une table de trois champs (capture 01)</li><li>Créer un compte MariaDB limité à cette base pour l'utilisateur des scripts, et ranger ses identifiants dans un fichier de configuration en droits 600 plutôt que dans les scripts</li><li>Préparer le dossier de destination sur le serveur de sauvegarde, avec des droits réservés à cet utilisateur</li><li>Mettre en place l'authentification SSH par clé, puis durcir le serveur : connexion root et mots de passe interdits (capture 02)</li><li>Écrire le script de sauvegarde : export avec mysqldump dans un fichier horodaté, puis copie par scp (capture 03)</li><li>Vérifier l'arrivée du fichier sur le serveur de sauvegarde (capture 04)</li><li>Planifier la sauvegarde tous les jours à 1 h avec cron, avec un journal (capture 05)</li><li>Écrire le script de restauration : il récupère la sauvegarde la plus récente, ou celle demandée, et recharge la base (capture 06)</li></ul></section>
+<section><h2>Résultat</h2><p>Une sauvegarde quotidienne automatique, horodatée et envoyée sur un serveur distant sans mot de passe, et une restauration en une commande.</p></section>
+<section><h2>Compétences du référentiel mobilisées</h2><ul><li>Gérer le patrimoine informatique — Gérer des sauvegardes</li><li>Gérer le patrimoine informatique — Mettre en place et vérifier les niveaux d'habilitation associés à un service</li></ul></section>
+<section><h2>Captures</h2><div><div class="captures">
+<figure><a href="../assets/projets/sauvegarde-main-data/01-base-main-data.webp"><img src="../assets/projets/sauvegarde-main-data/01-base-main-data.webp" alt="MariaDB : base Main_data et table messages avec ses champs id, pseudo et message" width="1278" height="762" loading="lazy" decoding="async"></a><figcaption><span class="meta">01</span>La base Main_data</figcaption></figure>
+<figure><a href="../assets/projets/sauvegarde-main-data/02-sshd-config.webp"><img src="../assets/projets/sauvegarde-main-data/02-sshd-config.webp" alt="Fichier sshd_config du serveur de sauvegarde : PermitRootLogin no, PasswordAuthentication no, PubkeyAuthentication yes" width="739" height="549" loading="lazy" decoding="async"></a><figcaption><span class="meta">02</span>Durcissement du serveur SSH</figcaption></figure>
+<figure><a href="../assets/projets/sauvegarde-main-data/03-script-sauvegarde.webp"><img src="../assets/projets/sauvegarde-main-data/03-script-sauvegarde.webp" alt="Script sauvegarde.sh : export mysqldump vers un fichier daté puis envoi par scp" width="1266" height="783" loading="lazy" decoding="async"></a><figcaption><span class="meta">03</span>Script de sauvegarde</figcaption></figure>
+<figure><a href="../assets/projets/sauvegarde-main-data/04-sauvegarde-recue.webp"><img src="../assets/projets/sauvegarde-main-data/04-sauvegarde-recue.webp" alt="Dossier data_backup du serveur de sauvegarde contenant le fichier Main_data daté" width="738" height="552" loading="lazy" decoding="async"></a><figcaption><span class="meta">04</span>Sauvegarde reçue sur le serveur distant</figcaption></figure>
+<figure><a href="../assets/projets/sauvegarde-main-data/05-crontab.webp"><img src="../assets/projets/sauvegarde-main-data/05-crontab.webp" alt="Crontab de l&#x27;utilisateur : lancement du script tous les jours à 1 h avec journal" width="685" height="340" loading="lazy" decoding="async"></a><figcaption><span class="meta">05</span>Planification quotidienne</figcaption></figure>
+<figure><a href="../assets/projets/sauvegarde-main-data/06-script-restauration.webp"><img src="../assets/projets/sauvegarde-main-data/06-script-restauration.webp" alt="Script restauration.sh : récupération de la dernière sauvegarde par ssh et scp" width="687" height="401" loading="lazy" decoding="async"></a><figcaption><span class="meta">06</span>Script de restauration</figcaption></figure>
+</div><p class="captures-note">Captures des machines virtuelles de TP. Aucun mot de passe publié. Cliquer pour agrandir.</p></div></section>
+<section><h2>Limites</h2><p>Simulation de TP : le mot de passe imposé par le sujet ne conviendrait pas en production. À prévoir : rotation des anciennes sauvegardes, compression et alerte en cas d'échec.</p></section>
+<section><h2>Confidentialité</h2><p>Réseau de machines virtuelles, aucune donnée réelle. Les mots de passe du TP ne sont pas publiés.</p></section>
+<section><h2>Preuves disponibles</h2><p>Documentation technique complète avec captures, présentable au jury.</p></section>
+  <p class="fiche-retour"><a href="index.html">← Tous les projets</a></p>
+</article>
+</main>
+<!-- commun:pied -->
+<footer class="site">
+  <div class="pied">
+    <p>Nathan Rama · BTS SIO option SISR · ESUPEC / Lycée Sainte-Marie, Cholet</p>
+    <p class="pied-liens">
+      <a href="mailto:nathan.rama001@gmail.com">nathan.rama001@gmail.com</a>
+      <a href="../security.html">Sécurité du site</a>
+    </p>
+    <p class="pied-copyright">© <span id="annee-courante">2026</span> Nathan Rama</p>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+<!-- /commun:pied -->
+</body>
+</html>
