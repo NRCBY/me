@@ -4,7 +4,10 @@ Anonymise une capture d'écran avant publication : floute des zones, recadre,
 redimensionne à 1280 px de large et exporte en WebP sans aucune métadonnée.
 
     python3 scripts/anonymiser.py assets/brut/capture.png assets/projets/<fiche>/01-titre.webp \
-        --recadrer 0,120,1365,718 --flouter 1100,122,1365,162 --flouter 296,195,525,232
+        --recadrer 0,120,1365,718 --flouter 1100,122,1365,162 --masquer 0,600,400,720
+
+--flouter rend un texte illisible ; --masquer cache entièrement une zone (fenêtre
+personnelle à l'arrière-plan, messagerie, explorateur de fichiers).
 
 Les coordonnées sont en pixels de l'image ORIGINALE (x0,y0,x1,y1). Le recadrage
 sert à retirer la barre d'onglets, la barre d'adresse, les favoris et la barre des tâches.
@@ -37,6 +40,8 @@ def main():
     parser.add_argument('sortie', help='fichier .webp de destination')
     parser.add_argument('--recadrer', type=boite, help='zone à garder : x0,y0,x1,y1')
     parser.add_argument('--flouter', type=boite, action='append', default=[], help='zone à flouter (répétable)')
+    parser.add_argument('--masquer', type=boite, action='append', default=[],
+                        help='zone à cacher entièrement par un aplat sombre, pour un arrière-plan sans rapport (répétable)')
     parser.add_argument('--largeur', type=int, default=1280)
     args = parser.parse_args()
 
@@ -44,6 +49,8 @@ def main():
     image = ImageOps.exif_transpose(Image.open(args.source)).convert('RGB')
     for zone in args.flouter:
         flouter(image, zone)
+    for zone in args.masquer:
+        image.paste((24, 24, 26), zone)
     if args.recadrer:
         image = image.crop(args.recadrer)
     if image.width > args.largeur:

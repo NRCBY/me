@@ -86,8 +86,9 @@ Modifier uniquement `css/tokens.css`. Si une nouvelle valeur est nécessaire, la
 3. Recadrer et flouter, ce qui retire aussi toutes les métadonnées :
    ```bash
    python3 scripts/anonymiser.py assets/brut/capture.png assets/projets/<fiche>/04-titre.webp \
-       --recadrer 0,120,1365,718 --flouter 1100,122,1365,162
+       --recadrer 0,120,1365,718 --flouter 1100,122,1365,162 --masquer 0,600,400,720
    ```
+   `--flouter` rend un texte illisible ; `--masquer` cache entièrement une zone (messagerie, explorateur ou autre fenêtre personnelle à l'arrière-plan).
 4. Ouvrir le résultat et vérifier à l'œil qu'aucune donnée sensible ne reste lisible.
 5. Dans la fiche, section « Captures », copier un `<figure>` existant : `src`, `href`, `alt` (description factuelle), `width` et `height` (affichés par le script), et une légende numérotée.
 6. Faire valider les captures de stage par le tuteur avant de publier.

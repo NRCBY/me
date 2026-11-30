@@ -55,17 +55,20 @@
 <section><h2>Période</h2><p><span class="a-completer">Soon...</span></p></section>
 <section><h2>Contexte</h2><p>Laboratoire légal et autorisé : <span class="a-completer">Soon...</span>. Aucun logiciel tiers analysé sans droit.</p></section>
 <section><h2>Objectifs</h2><p>Découvrir l'analyse statique d'un binaire .NET : comprendre sa structure et repérer des indices de packing ou d'obfuscation.</p></section>
-<section><h2>Environnement technique</h2><p>Machine virtuelle de laboratoire isolée (sans réseau vers l'extérieur), dnSpy, Detect It Easy (DIE).</p></section>
-<section><h2>Actions réalisées</h2><ul><li>Décompilation et lecture du code C# avec dnSpy</li><li>Inspection de la structure PE (en-têtes, sections, imports)</li><li>Recherche d'indices de packing ou d'obfuscation avec Detect It Easy</li></ul></section>
-<section><h2>Résultat réel de l'analyse</h2><p><span class="a-completer">Soon...</span></p></section>
+<section><h2>Environnement technique</h2><p>Windows 11, dnSpy 6.1.8 (décompilateur .NET), Detect It Easy 3.20 (identification du format, du compilateur et des protections).</p></section>
+<section><h2>Actions réalisées</h2><ul><li>Identifier le fichier avec Detect It Easy : exécutable PE32 de 2,91 Mo, application graphique 32 bits pour Windows, compilée avec Visual Studio pour le .NET Framework 4 (CLR 4.0.30319)</li><li>Relever les alertes heuristiques de Detect It Easy : obfuscation possible (point d'entrée inhabituel, informations de compilation modifiées) et section .text compressée à forte entropie</li><li>Ouvrir l'assembly dans dnSpy et parcourir ses classes (Form1, HWID, Menu)</li><li>Lire le code décompilé d'un bouton de l'interface : il lance netsh.exe à plusieurs reprises pour réinitialiser la configuration réseau de Windows (pile TCP/IP, Winsock, cache ARP, proxy et paramètres WinHTTP)</li></ul></section>
+<section><h2>Résultat réel de l'analyse</h2><p>L'outil est une application .NET dont au moins un bouton modifie la configuration réseau du poste avec des commandes système. Detect It Easy signale des indices de compression et d'obfuscation : ce sont des heuristiques, à confirmer par une analyse plus poussée. La lecture des autres fonctions et du rôle de la classe HWID reste à faire : <span class="a-completer">Soon...</span></p></section>
 <section><h2>Compétences mobilisées — Cybersécurité</h2><ul><li>Détection d'actions malveillantes (niveau apprentissage : indicateurs statiques simples)</li><li>Sensibilisation à la sécurité</li></ul></section>
 <section><h2>Compétences mobilisées — Support et services informatiques</h2><ul><li>Réaliser une veille technologique (outils et méthodes d'analyse)</li></ul></section>
-<section><h2>Mesures de sécurité appliquées</h2><p>Analyse dans une VM isolée, snapshots avant/pendant, aucune exécution du binaire hors VM, échantillon jamais partagé.</p></section>
+<section><h2>Mesures de sécurité appliquées</h2><p>Analyse uniquement statique : dnSpy et Detect It Easy lisent le fichier sans l'exécuter. Échantillon jamais partagé.</p></section>
+<section><h2>Captures</h2><div><div class="captures">
+<figure><a href="../assets/projets/analyse-executable-net/01-dnspy-die.webp"><img src="../assets/projets/analyse-executable-net/01-dnspy-die.webp" alt="dnSpy affichant le code décompilé d'un bouton qui lance des commandes netsh, et Detect It Easy identifiant un exécutable PE32 .NET avec des alertes d'obfuscation et de compression" width="970" height="534" loading="lazy" decoding="async"></a><figcaption><span class="meta">01</span>dnSpy (code décompilé) et Detect It Easy (identification du fichier)</figcaption></figure>
+</div><p class="captures-note">Chemin du fichier flouté, fenêtres personnelles à l'arrière-plan masquées. Cliquer pour agrandir.</p></div></section>
 <section><h2>Limites</h2><p>Il ne s'agit PAS d'une expertise de reverse engineering ni d'une analyse de malware certifiée : analyse statique élémentaire, sans débogage dynamique approfondi, sandboxing ni désassemblage avancé.</p></section>
 <section><h2>Améliorations possibles</h2><p><span class="a-completer">Soon...</span></p></section>
 <section><h2>Productions associées</h2><p><span class="a-completer">Soon...</span></p></section>
 <section><h2>Confidentialité</h2><p>Aucun code malveillant publié, aucune procédure de contournement de protection, aucun échantillon distribué.</p></section>
-<section><h2>Preuves disponibles</h2><p><span class="a-completer">Soon...</span></p></section>
+<section><h2>Preuves disponibles</h2><p>La capture ci-dessus. Notes d'analyse complètes : <span class="a-completer">Soon...</span></p></section>
   <p class="fiche-retour"><a href="index.html">← Tous les projets</a></p>
 </article>
 </main>
